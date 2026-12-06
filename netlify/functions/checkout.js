@@ -196,8 +196,8 @@ exports.handler = async (event) => {
 
   const origine = (event.headers.origin || event.headers.Origin || ("https://" + (event.headers.host || ""))).replace(/\/$/, "");
   d.append("mode", "payment");
-  d.append("success_url", origine + "/?paiement=ok");
-  d.append("cancel_url", origine + "/");
+  d.append("success_url", origine + "/boutique.html?paiement=ok");
+  d.append("cancel_url", origine + "/boutique.html");
   d.append("billing_address_collection", "required");
   d.append("phone_number_collection[enabled]", "true");
   PAYS.forEach((p, k) => d.append("shipping_address_collection[allowed_countries][" + k + "]", p));
