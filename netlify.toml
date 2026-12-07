@@ -2,4 +2,22 @@
   publish = "."
 
 [functions]
-  directory = "netlify/functions"
+  directory = "boutique_partie1_code_et_photos/netlify/functions"
+
+[[redirects]]
+  from = "/boutique.html"
+  to = "/boutique_partie1_code_et_photos/boutique.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/boutique"
+  to = "/boutique_partie1_code_et_photos/boutique.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/nouveautes.js"
+  to = "/boutique_partie1_code_et_photos/nouveautes.js"
+  status = 200
+  force = true
