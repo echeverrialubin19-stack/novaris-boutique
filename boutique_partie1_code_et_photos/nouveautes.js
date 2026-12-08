@@ -93,7 +93,8 @@ const NOUVEAUTES = {
     {"theme": "disney", "nom": "LEGO Disney 43299 : Le bateau du mariage royal d'Ariel", "prix": 59.99, "image": "photos/lego43299.jpg"},
     {"theme": "disney", "nom": "LEGO Disney 43297 : Le château de Raiponce", "prix": 85.99, "image": "photos/lego43297.jpg"},
     {"theme": "disney", "nom": "LEGO Disney 43269 : Le chiot des 101 Dalmatiens", "prix": 120.99, "image": "photos/lego43269.jpg"},
-    {"theme": "disney", "nom": "LEGO Disney 43301 : Serre-livres Zigzag de Toy Story", "prix": 135.99, "image": "photos/lego43301.jpg"}
+    {"theme": "disney", "nom": "LEGO Disney 43301 : Serre-livres Zigzag de Toy Story", "prix": 135.99, "image": "photos/lego43301.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43294 : La tour de Raiponce", "prix": 17.99, "image": "photos/lego43294.jpg"}
   ],
   modifs: {
     "LEGO Architecture 21066 : New York, The Big Apple": { "prix": 130.99 },
