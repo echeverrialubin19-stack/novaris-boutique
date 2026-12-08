@@ -1,3 +1,4 @@
+
 // NOUVEAUTES : articles ajoutes apres la mise en ligne de la boutique.
 // Ce fichier sert a la fois a la boutique (navigateur) et a la fonction de paiement (Netlify).
 // - themes  : nouveaux rayons
@@ -70,7 +71,29 @@ const NOUVEAUTES = {
     {"theme": "creator", "nom": "LEGO Creator 31165 : La famille de pandas (3 en 1)", "prix": 35.99, "image": "photos/lego31165.jpg"},
     {"theme": "creator", "nom": "LEGO Creator 31168 : Le château médiéval des chevaliers (3 en 1)", "prix": 105.99, "image": "photos/lego31168.jpg"},
     {"theme": "creator", "nom": "LEGO Creator 31167 : Le manoir hanté (3 en 1)", "prix": 75.99, "image": "photos/lego31167.jpg"},
-    {"theme": "creator", "nom": "LEGO Creator 31389 : La grande roue légendaire (3 en 1)", "prix": 81.99, "image": "photos/lego31389.jpg"}
+    {"theme": "creator", "nom": "LEGO Creator 31389 : La grande roue légendaire (3 en 1)", "prix": 81.99, "image": "photos/lego31389.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43280 : Jeux de plage avec Lilo et Stitch", "prix": 17.99, "image": "photos/lego43280.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43282 : Maison de village et pirogue de Vaiana", "prix": 17.99, "image": "photos/lego43282.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43311 : Le mini-palais de Jasmine", "prix": 17.99, "image": "photos/lego43311.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43310 : Le mini-château d'Aurore", "prix": 17.99, "image": "photos/lego43310.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43271 : Lucky et Penny, les chiots des 101 Dalmatiens", "prix": 22.99, "image": "photos/lego43271.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43283 : Château de Cendrillon et ses amis animaux", "prix": 25.99, "image": "photos/lego43283.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43313 : Le palais sous-marin magique d'Ariel", "prix": 25.99, "image": "photos/lego43313.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43293 : Kakamora", "prix": 35.99, "image": "photos/lego43293.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43289 : Le château enchanté de la Belle et la Bête", "prix": 35.99, "image": "photos/lego43289.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43287 : Le pique-nique d'Olaf et Bruni", "prix": 45.99, "image": "photos/lego43287.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43295 : La boîte à bijoux de Jasmine", "prix": 45.99, "image": "photos/lego43295.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43288 : Le pot de fleurs de Sally", "prix": 45.99, "image": "photos/lego43288.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43304 : Le ranch de Blaze (Toy Story 5)", "prix": 45.99, "image": "photos/lego43304.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43290 : Là-haut, Kevin et Dug", "prix": 52.99, "image": "photos/lego43290.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43332 : Judy et Nick de Zootopie", "prix": 55.99, "image": "photos/lego43332.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43292 : Pua", "prix": 59.99, "image": "photos/lego43292.jpg"},
+    {"theme": "ideas", "nom": "LEGO Ideas 21357 : Disney Pixar Luxo Jr.", "prix": 59.99, "image": "photos/lego21357.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43279 : WALL-E et ÉVA", "prix": 59.99, "image": "photos/lego43279.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43299 : Le bateau du mariage royal d'Ariel", "prix": 59.99, "image": "photos/lego43299.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43297 : Le château de Raiponce", "prix": 85.99, "image": "photos/lego43297.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43269 : Le chiot des 101 Dalmatiens", "prix": 120.99, "image": "photos/lego43269.jpg"},
+    {"theme": "disney", "nom": "LEGO Disney 43301 : Serre-livres Zigzag de Toy Story", "prix": 135.99, "image": "photos/lego43301.jpg"}
   ],
   modifs: {
     "LEGO Architecture 21066 : New York, The Big Apple": { "prix": 130.99 },
@@ -79,7 +102,12 @@ const NOUVEAUTES = {
     "LEGO Creator 31384 : Colibri coloré (3 en 1)": { "prix": 25.99 },
     "LEGO Creator 31390 : Tableau floral (3 en 1)": { "prix": 25.99 },
     "LEGO Creator 31382 : Adorable chiot joueur (3 en 1)": { "prix": 25.99 },
-    "LEGO Creator 31392 : Décoration musicale, piano et chat (3 en 1)": { "prix": 35.99 }
+    "LEGO Creator 31392 : Décoration musicale, piano et chat (3 en 1)": { "prix": 35.99 },
+    "LEGO Speed Champions 77255 : Flash McQueen": { "prix": 25.99 },
+    "LEGO Disney 43286 : Marie des Aristochats": { "prix": 35.99 },
+    "LEGO Disney 43257 : Angel (Stitch)": { "prix": 55.99 },
+    "LEGO Disney 43249 : Stitch": { "prix": 55.99 },
+    "LEGO Disney 43296 : Scrump et Stitch": { "prix": 59.99 }
   }
 };
 if (typeof module !== "undefined") module.exports = NOUVEAUTES;
