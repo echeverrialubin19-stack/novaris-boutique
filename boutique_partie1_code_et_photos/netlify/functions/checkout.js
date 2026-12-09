@@ -3,6 +3,7 @@
 // Les prix sont ceux ci-dessous : le client ne peut pas les modifier depuis son navigateur.
 
 const LIVRAISON_NORMALE = 3.90;   // livraison standard suivie, en euros
+const SEUIL_GRATUIT = 60;         // livraison offerte à partir de ce montant d'articles (en euros)
 const DELAI_MIN = 4;              // jours ouvrés (fournisseur + préparation + transport)
 const DELAI_MAX = 8;
 const PAYS = ["FR", "BE", "LU", "DE", "ES", "IT", "NL", "CH"];
@@ -194,6 +195,7 @@ exports.handler = async (event) => {
 
   const d = new URLSearchParams();
   let i = 0;
+  let totalArticles = 0;
   for (const it of items) {
     const prix = CATALOGUE[it.nom];
     const qte = Math.floor(Number(it.qte));
@@ -203,6 +205,7 @@ exports.handler = async (event) => {
     d.append("line_items[" + i + "][price_data][unit_amount]", String(Math.round(prix * 100)));
     d.append("line_items[" + i + "][price_data][product_data][name]", it.nom);
     d.append("line_items[" + i + "][quantity]", String(qte));
+    totalArticles += prix * qte;
     i++;
   }
 
@@ -213,7 +216,8 @@ exports.handler = async (event) => {
   d.append("billing_address_collection", "required");
   d.append("phone_number_collection[enabled]", "true");
   PAYS.forEach((p, k) => d.append("shipping_address_collection[allowed_countries][" + k + "]", p));
-  [["Livraison standard suivie (4 à 8 jours ouvrés)", LIVRAISON_NORMALE]].forEach(([nom, montant], k) => {
+  const gratuite = Math.round(totalArticles * 100) >= SEUIL_GRATUIT * 100;
+  [gratuite ? ["Livraison offerte (4 à 8 jours ouvrés)", 0] : ["Livraison standard suivie (4 à 8 jours ouvrés)", LIVRAISON_NORMALE]].forEach(([nom, montant], k) => {
     d.append("shipping_options[" + k + "][shipping_rate_data][type]", "fixed_amount");
     d.append("shipping_options[" + k + "][shipping_rate_data][delivery_estimate][minimum][unit]", "business_day");
     d.append("shipping_options[" + k + "][shipping_rate_data][delivery_estimate][minimum][value]", String(DELAI_MIN));
