@@ -2,8 +2,9 @@
 // La clé secrète Stripe se met dans Netlify (STRIPE_SECRET_KEY), jamais dans ce fichier.
 // Les prix sont ceux ci-dessous : le client ne peut pas les modifier depuis son navigateur.
 
-const LIVRAISON_NORMALE = 3.90;   // DPD ou Colissimo, en euros
-const LIVRAISON_RAPIDE = 7.90;    // Chronopost, en euros
+const LIVRAISON_NORMALE = 3.90;   // livraison standard suivie, en euros
+const DELAI_MIN = 4;              // jours ouvrés (fournisseur + préparation + transport)
+const DELAI_MAX = 8;
 const PAYS = ["FR", "BE", "LU", "DE", "ES", "IT", "NL", "CH"];
 
 const CATALOGUE = {
@@ -212,8 +213,12 @@ exports.handler = async (event) => {
   d.append("billing_address_collection", "required");
   d.append("phone_number_collection[enabled]", "true");
   PAYS.forEach((p, k) => d.append("shipping_address_collection[allowed_countries][" + k + "]", p));
-  [["Livraison DPD ou Colissimo", LIVRAISON_NORMALE], ["Livraison rapide Chronopost", LIVRAISON_RAPIDE]].forEach(([nom, montant], k) => {
+  [["Livraison standard suivie (4 à 8 jours ouvrés)", LIVRAISON_NORMALE]].forEach(([nom, montant], k) => {
     d.append("shipping_options[" + k + "][shipping_rate_data][type]", "fixed_amount");
+    d.append("shipping_options[" + k + "][shipping_rate_data][delivery_estimate][minimum][unit]", "business_day");
+    d.append("shipping_options[" + k + "][shipping_rate_data][delivery_estimate][minimum][value]", String(DELAI_MIN));
+    d.append("shipping_options[" + k + "][shipping_rate_data][delivery_estimate][maximum][unit]", "business_day");
+    d.append("shipping_options[" + k + "][shipping_rate_data][delivery_estimate][maximum][value]", String(DELAI_MAX));
     d.append("shipping_options[" + k + "][shipping_rate_data][display_name]", nom);
     d.append("shipping_options[" + k + "][shipping_rate_data][fixed_amount][amount]", String(Math.round(montant * 100)));
     d.append("shipping_options[" + k + "][shipping_rate_data][fixed_amount][currency]", "eur");
