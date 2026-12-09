@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVARIS — Boutique</title>
-<meta name="description" content="NOVARIS — Achat, revente, seconde vie. Achetez en ligne en paiement sécurisé.">
+<title>NOVARYS — Boutique</title>
+<meta name="description" content="NOVARYS — Achat, revente, seconde vie. Achetez en ligne en paiement sécurisé.">
 <style>
 :root{
   --noir:#0a0a0a; --noir2:#141414; --or:#d9b266; --or-doux:#a98a4c; --texte:#efe6d2; --gris:#8d8574;
@@ -66,6 +66,12 @@ footer nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 .recherche button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--or);font-size:22px;line-height:1;cursor:pointer;display:none}
 .recherche.rempli button{display:block}
 .recherche-info{text-align:center;color:var(--gris);font-size:14px;margin:8px 0 0;min-height:20px}
+.bandeau{background:var(--noir2);border-top:1px solid var(--or-doux);border-bottom:1px solid var(--or-doux);color:var(--texte);text-align:center;padding:.7rem 1rem;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;justify-content:center}
+.bandeau b{color:var(--or);font-weight:600}
+#panierLiv{margin:.6rem 0 .2rem;font-size:1rem;color:var(--or);text-align:center}
+.tri{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:12px 0 0;color:var(--gris);font-size:1rem}
+.tri select{background:var(--noir2);color:var(--texte);border:1px solid var(--or-doux);border-radius:999px;padding:8px 34px 8px 16px;font-size:16px;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--or) 50%),linear-gradient(135deg,var(--or) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.tri select:focus{border-color:var(--or);outline:none;box-shadow:0 0 0 2px rgba(217,178,102,.25)}
 .aucun{text-align:center;color:var(--texte);padding:40px 10px;display:none}
 .masque{display:none !important}
 
@@ -99,13 +105,27 @@ footer nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 /* Photos intégrées au fichier (rien d'autre à envoyer sur Netlify) */
 const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
 </script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://novaris-boutique.netlify.app/boutique.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="NOVARYS">
+<meta property="og:title" content="NOVARYS — Boutique LEGO neufs et scellés">
+<meta property="og:description" content="Boutique LEGO neufs et scellés : Disney, Technic, Icons, Harry Potter, Star Wars et plus. Paiement sécurisé.">
+<meta property="og:url" content="https://novaris-boutique.netlify.app/boutique.html">
+<meta property="og:image" content="https://novaris-boutique.netlify.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="cadre"><div class="bordure">
 
+<div class="bandeau" role="note"><span>🚚 Livraison suivie <b>3,90 €</b></span><span>Livraison <b>offerte dès 60 €</b> d'achat</span><span>Délai : <b>4 à 8 jours ouvrés</b></span></div>
 <header>
   <div class="logo">N</div>
-  <div class="marque">NOVARIS</div>
+  <div class="marque">NOVARYS</div>
   <div class="filet">✦</div>
   <p>Achat, revente, seconde vie. Chaque article est vérifié avant la mise en vente. Paiement sécurisé en ligne.</p>
 </header>
@@ -115,6 +135,12 @@ const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
     <div class="champ"><input type="search" id="recherche" placeholder="Rechercher une référence (ex. 42222) ou un nom…" aria-label="Rechercher un LEGO" autocomplete="off">
     <button type="button" id="effacer" aria-label="Effacer la recherche">×</button></div>
     <p class="recherche-info" id="resultats"></p>
+    <div class="tri"><label for="tri">Trier par</label>
+      <select id="tri" aria-label="Trier les articles">
+        <option value="defaut">Sélection NOVARYS</option>
+        <option value="croissant">Prix croissant</option>
+        <option value="decroissant">Prix décroissant</option>
+      </select></div>
   </div>
   <nav class="themes" id="themes" aria-label="Thèmes"></nav>
   <div id="rayons"></div>
@@ -122,15 +148,18 @@ const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
 
   <section class="infos-achat" aria-label="Informations d'achat">
     <div><h3>Paiement sécurisé</h3><p>Le paiement se fait sur une page Stripe : tes données bancaires ne passent jamais par ce site.</p></div>
-    <div><h3>Livraison</h3><p>Livraison standard suivie : <strong>4 à 8 jours ouvrés</strong> après ta commande, 3,90 €. Ton adresse est demandée au paiement et je t'envoie le suivi dès que le colis part.</p></div>
+    <div><h3>Livraison</h3><p>Livraison standard suivie : <strong>4 à 8 jours ouvrés</strong> après ta commande, 3,90 €, <strong>offerte dès 60 € d'achat</strong>. Ton adresse est demandée au paiement et je t'envoie le suivi dès que le colis part.</p></div>
     <div><h3>Une question&nbsp;?</h3><p>Écris-moi à <a href="mailto:novarys.ecvr@gmail.com">novarys.ecvr@gmail.com</a> avant d'acheter.</p></div>
   </section>
 </main>
 
 <footer>
-  <span>NOVARIS, Lubin Echeverria</span>
+  <span>NOVARYS, Lubin Echeverria</span>
   <nav>
     <a href="index.html">Accueil</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="cgv.html">CGV</a>
+    <a href="livraison-retours.html">Livraison et retours</a>
     <a href="https://www.leboncoin.fr/profile/945102e7-8758-4ca0-b79f-8767f9de06de/offers">Leboncoin</a>
     <a href="https://www.vinted.fr/member/3222625722">Vinted</a>
   </nav>
@@ -145,10 +174,11 @@ const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
   <div id="panierListe"></div><p id="panierVide">Votre panier est vide.</p>
   <div id="panierPied">
     <div id="panierTotal"><span>Total</span><span id="panierMontant">0,00 €</span></div>
+    <p id="panierLiv"></p>
     <button class="bouton" id="panierPayer" type="button">Payer par carte</button>
     <a class="bouton contact" id="panierCommande" href="#">Ou commander par e-mail</a>
     <button class="vider" id="panierVider" type="button">Vider le panier</button>
-    <p id="panierNote">Le panier est conservé sur cet appareil et reste le même d'une page de la boutique à l'autre. La livraison standard suivie coûte 3,90 € et arrive en 4 à 8 jours ouvrés.</p>
+    <p id="panierNote">Le panier est conservé sur cet appareil et reste le même d'une page de la boutique à l'autre. La livraison standard suivie coûte 3,90 € (offerte dès 60 € d'articles) et arrive en 4 à 8 jours ouvrés.</p>
   </div>
 </div></div>
 <script src="nouveautes.js"></script>
@@ -384,7 +414,7 @@ function carteProduit(p){
 
   let btn;
   if (p.vendu) { btn = el("span", "bouton", "Vendu"); }
-  else if (p.lien) { btn = el("a", "bouton", "Acheter"); btn.href = p.lien; btn.rel = "noopener"; }
+  else if (p.lien && p.prix == null) { btn = el("a", "bouton", "Acheter"); btn.href = p.lien; btn.rel = "noopener"; }
   else if (p.prix != null) {
     btn = el("button", "bouton", "Acheter"); btn.type = "button";
     btn.onclick = async function(){
@@ -469,6 +499,31 @@ THEMES.forEach(t => {
   filtrer();
 })();
 
+/* ---- Tri par prix (à l'intérieur de chaque rayon) ---- */
+(function(){
+  const choix = document.getElementById("tri");
+  const grilles = Array.from(document.querySelectorAll(".rayon .grille"));
+  grilles.forEach(g => Array.from(g.children).forEach((c, i) => { c._ordre = i; }));
+  function trier(){
+    const mode = choix.value;
+    grilles.forEach(g => {
+      const cartes = Array.from(g.children);
+      cartes.sort((a, b) => {
+        const pa = a._produit, pb = b._produit;
+        if (mode !== "defaut") {
+          // les articles vendus ou sans prix passent toujours en dernier
+          const ra = (pa.vendu || pa.prix == null) ? 1 : 0, rb = (pb.vendu || pb.prix == null) ? 1 : 0;
+          if (ra !== rb) return ra - rb;
+          if (!ra && pa.prix !== pb.prix) return mode === "croissant" ? pa.prix - pb.prix : pb.prix - pa.prix;
+        }
+        return a._ordre - b._ordre;
+      });
+      cartes.forEach(c => g.appendChild(c));
+    });
+  }
+  choix.addEventListener("change", trier);
+})();
+
 /* ---- Panier ---- */
 (function(){
   const CLE = "novaris_panier";
@@ -498,11 +553,13 @@ THEMES.forEach(t => {
     });
     document.getElementById("panierN").textContent = n;
     document.getElementById("panierMontant").textContent = eur(total);
+    const liv = document.getElementById("panierLiv");
+    liv.textContent = total >= 60 ? "✓ Livraison offerte" : "Plus que " + eur(60 - total) + " pour la livraison offerte (sinon 3,90 €)";
     document.getElementById("panierVide").style.display = l.length ? "none" : "block";
     document.getElementById("panierPied").style.display = l.length ? "block" : "none";
     const lignes = l.map(a => "- " + a.qte + " x " + a.nom + " (" + eur(a.prix) + ")").join("\n");
     const corps = "Bonjour,\n\nJe souhaite commander :\n\n" + lignes + "\n\nTotal articles : " + eur(total) + " (hors livraison)\n\nMon nom et mon adresse de livraison :\n";
-    document.getElementById("panierCommande").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Commande NOVARIS") + "&body=" + encodeURIComponent(corps);
+    document.getElementById("panierCommande").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Commande NOVARYS") + "&body=" + encodeURIComponent(corps);
   }
   function ajouter(p, bouton){
     const x = lire(), a = x.find(z => z.nom === p.nom);
@@ -546,6 +603,6 @@ THEMES.forEach(t => {
 })();
 </script>
 <style>#contactFlot{position:fixed;left:1rem;bottom:1rem;z-index:50;background:#141414;color:#d9b266;border:1px solid #a98a4c;font-family:Georgia,serif;font-size:1rem;padding:.6rem .9rem;text-decoration:none}#contactFlot:hover{background:#d9b266;color:#0a0a0a}</style>
-<a id="contactFlot" href="mailto:novarys.ecvr@gmail.com?subject=Question%20NOVARIS">✉ Une question ?</a>
+<a id="contactFlot" href="mailto:novarys.ecvr@gmail.com?subject=Question%20NOVARYS">✉ Une question ?</a>
 </body>
 </html>
