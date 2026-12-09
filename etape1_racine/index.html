@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVARYS — Toutes mes boutiques</title>
+<meta name="description" content="NOVARYS — Achat, revente, seconde vie. Ma boutique en ligne, mon Leboncoin et mon Vinted au même endroit.">
+<style>
+:root{--fond:#0d0f13;--carte:#1a1b20;--bord:#2a2c33;--or:#c9a84b;--or2:#e3c46f;--texte:#f3f3f1;--gris:#9a9ca3;
+--sans:system-ui,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fond)}
+body{font-family:var(--sans);background:var(--fond);color:var(--texte);line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+main{max-width:1100px;margin:0 auto;padding:2.2rem 1.4rem 3rem;text-align:center}
+.logo{width:200px;height:200px;margin:0 auto;display:block}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,8vw,4.2rem);letter-spacing:.32em;margin:1.2rem 0 0 .32em;color:var(--or);line-height:1.1}
+.slogan{letter-spacing:.38em;font-size:.95rem;color:var(--gris);margin-top:1.6rem;text-transform:uppercase}
+.intro{max-width:38rem;margin:1.8rem auto 0;font-size:1.25rem;line-height:1.55}
+.trait{width:58px;height:2px;background:var(--or);margin:2.6rem auto 0}
+h2{font-size:.95rem;letter-spacing:.38em;color:var(--or);text-transform:uppercase;font-weight:600;margin:3rem 0 2rem}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;max-width:850px;margin:0 auto}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:22px;padding:2.2rem 1.4rem 1.8rem;display:flex;flex-direction:column;align-items:center;transition:transform .15s,border-color .15s}
+.carte:hover,.carte:focus-visible{transform:translateY(-3px);border-color:var(--or)}
+.carte svg{width:48px;height:48px;stroke:var(--or);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.carte h3{font-size:1.65rem;font-weight:600;margin:1.1rem 0 .6rem}
+.carte p{color:var(--gris);font-size:1.05rem;line-height:1.55;flex:1}
+.carte .go{margin-top:1.5rem;color:var(--or);font-size:.9rem;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;max-width:850px;margin:0 auto;text-align:center}
+.etape{padding:0 .8rem}
+.num{width:2.6rem;height:2.6rem;border:1px solid var(--or);border-radius:50%;color:var(--or);display:flex;align-items:center;justify-content:center;font-weight:600;margin:0 auto .9rem}
+.etape h3{font-size:1.15rem;margin-bottom:.4rem}
+.etape p{color:var(--gris);font-size:1rem}
+.qr{color:var(--gris);font-size:.95rem;margin-top:2.6rem}
+footer{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--bord);color:var(--gris);font-size:.9rem;letter-spacing:.2em;text-transform:uppercase}
+footer a{display:block;margin-top:.7rem;letter-spacing:normal;text-transform:none;color:var(--or)}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://novaris-boutique.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="NOVARYS">
+<meta property="og:title" content="NOVARYS — Toutes mes boutiques">
+<meta property="og:description" content="NOVARYS — Achat, revente, seconde vie. Ma boutique en ligne, mon Leboncoin et mon Vinted au même endroit.">
+<meta property="og:url" content="https://novaris-boutique.netlify.app/">
+<meta property="og:image" content="https://novaris-boutique.netlify.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Logo NOVARYS">
+    <defs>
+      <radialGradient id="fd" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#1b1710"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+      <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98a"/><stop offset=".5" stop-color="#c9a84b"/><stop offset="1" stop-color="#8a6d28"/></linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="98" fill="url(#fd)"/>
+    <text x="100" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="92" font-weight="700" fill="url(#or)">N</text>
+    <text x="100" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="3.4" fill="#d3b360">NOVARYS</text>
+    <text x="100" y="170" text-anchor="middle" font-size="13" fill="#d3b360">✦</text>
+  </svg>
+  <h1>NOVARYS</h1>
+  <p class="slogan">Achat · Revente · Seconde vie</p>
+  <p class="intro">Toutes mes annonces au même endroit. Choisissez votre plateforme préférée et retrouvez mes produits en un clic.</p>
+  <div class="trait"></div>
+
+  <h2>Mes boutiques</h2>
+  <div class="cartes">
+    <a class="carte" href="boutique.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="18" width="38" height="22" rx="3"/><path d="M5 29h38"/><rect x="12" y="11" width="7" height="7" rx="1.5"/><rect x="29" y="11" width="7" height="7" rx="1.5"/></svg>
+      <h3>Boutique en ligne</h3>
+      <p>Mes LEGO neufs et scellés, directement ici</p>
+      <span class="go">Voir la boutique →</span>
+    </a>
+    <a class="carte" href="https://www.leboncoin.fr/profile/945102e7-8758-4ca0-b79f-8767f9de06de/offers" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6h13a3 3 0 0 1 3 3v13L22 42 6 26 26 6z"/><circle cx="32" cy="16" r="2.5"/></svg>
+      <h3>Leboncoin</h3>
+      <p>Petites annonces, près de chez vous</p>
+      <span class="go">Voir ma boutique →</span>
+    </a>
+    <a class="carte" href="https://www.vinted.fr/member/3222625722" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7l-11 6 4 9 5-2v22h18V20l5 2 4-9-11-6c-1 3-3.5 5-7 5s-6-2-7-5z"/></svg>
+      <h3>Vinted</h3>
+      <p>Mode et vêtements d'occasion</p>
+      <span class="go">Voir mon dressing →</span>
+    </a>
+  </div>
+
+  <h2>Comment acheter</h2>
+  <div class="etapes">
+    <div class="etape"><div class="num">1</div><h3>Choisissez</h3><p>Cliquez sur la plateforme que vous préférez.</p></div>
+    <div class="etape"><div class="num">2</div><h3>Parcourez</h3><p>Les annonces montrent les photos, l'état et le prix.</p></div>
+    <div class="etape"><div class="num">3</div><h3>Contactez-moi</h3><p>Écrivez-moi directement depuis l'annonce.</p></div>
+  </div>
+  <p class="qr">Le QR code de ma carte de visite mène à cette page.</p>
+
+  <footer>NOVARYS — Achat-revente
+    <a href="mailto:novarys.ecvr@gmail.com">novarys.ecvr@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>

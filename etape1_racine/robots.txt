@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://novaris-boutique.netlify.app/sitemap.xml
