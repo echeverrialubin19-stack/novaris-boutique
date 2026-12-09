@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVARIS — Boutique</title>
+<meta name="description" content="NOVARIS — Achat, revente, seconde vie. Achetez en ligne en paiement sécurisé.">
+<style>
+:root{
+  --noir:#0a0a0a; --noir2:#141414; --or:#d9b266; --or-doux:#a98a4c; --texte:#efe6d2; --gris:#8d8574;
+  --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noir)}
+body{font-family:var(--serif);background:var(--noir);color:var(--texte);font-size:1.15rem;line-height:1.6;min-height:100vh}
+a{color:var(--or)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+.cadre{max-width:1080px;margin:1.2rem auto;padding:0 1.2rem}
+.bordure{border:1px solid var(--or-doux);padding:clamp(1.2rem,4vw,3rem)}
+
+header{text-align:center;padding:1.5rem 0 2.5rem}
+.logo{font-size:3.4rem;line-height:1;color:var(--or);font-weight:500}
+.marque{letter-spacing:.55em;font-size:1.5rem;color:var(--or);margin:.4rem 0 0 .55em}
+.filet{display:flex;align-items:center;gap:.8rem;justify-content:center;margin:1rem auto 0;max-width:260px;color:var(--or)}
+.filet::before,.filet::after{content:"";flex:1;border-top:1px solid var(--or-doux)}
+header p{margin:1.4rem auto 0;max-width:34rem;color:var(--texte)}
+
+h2{font-weight:500;font-size:1.6rem;color:var(--or);margin-bottom:1.4rem;padding-bottom:.5rem;border-bottom:1px solid var(--or-doux)}
+
+.themes{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.2rem}
+.themes a{border:1px solid var(--or-doux);color:var(--or);text-decoration:none;padding:.35rem .9rem;font-size:1.05rem}
+.themes a:hover{background:var(--or);color:var(--noir)}
+.rayon{margin-bottom:3rem;scroll-margin-top:1rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+.produit{background:var(--noir2);border:1px solid #2a2418;display:flex;flex-direction:column}
+.visuel{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid #2a2418}
+.visuel img{width:100%;height:100%;object-fit:contain}
+.visuel span{font-size:4rem;color:var(--or-doux)}
+.infos{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.infos h3{font-weight:500;font-size:1.3rem;line-height:1.25}
+.etat{color:var(--gris);font-size:1rem}
+.prix{color:var(--or);font-size:1.5rem;margin-top:auto;padding-top:.5rem}
+.bouton{display:block;text-align:center;text-decoration:none;margin-top:.7rem;padding:.65rem 1rem;background:var(--or);color:var(--noir);font-family:inherit;font-size:1.1rem;font-weight:600;border:1px solid var(--or)}
+.bouton:hover{background:transparent;color:var(--or)}
+.bouton.contact{background:transparent;color:var(--or)}
+.bouton.contact:hover{background:var(--or);color:var(--noir)}
+.vendu{opacity:.55}
+.vendu .bouton{pointer-events:none;background:transparent;color:var(--gris);border-color:var(--gris)}
+
+.infos-achat{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.6rem;color:var(--texte)}
+.infos-achat h3{color:var(--or);font-weight:500;font-size:1.2rem}
+.infos-achat p{color:var(--gris);font-size:1.05rem}
+
+footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--or-doux);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;color:var(--gris);font-size:1.05rem}
+footer nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+
+/* ---- Recherche ---- */
+.recherche{max-width:640px;margin:0 auto 22px}
+.recherche .champ{position:relative}
+.recherche input[type=search]{-webkit-appearance:none;appearance:none}
+.recherche input::-webkit-search-cancel-button,.recherche input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.recherche input{width:100%;box-sizing:border-box;padding:14px 46px 14px 18px;background:var(--noir2);color:var(--texte);border:1px solid var(--or-doux);border-radius:999px;font-size:16px;font-family:inherit;outline:none}
+.recherche input::placeholder{color:var(--gris)}
+.recherche input:focus{border-color:var(--or);box-shadow:0 0 0 2px rgba(217,178,102,.25)}
+.recherche button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--or);font-size:22px;line-height:1;cursor:pointer;display:none}
+.recherche.rempli button{display:block}
+.recherche-info{text-align:center;color:var(--gris);font-size:14px;margin:8px 0 0;min-height:20px}
+.aucun{text-align:center;color:var(--texte);padding:40px 10px;display:none}
+.masque{display:none !important}
+
+/* ---- Panier ---- */
+.bouton.panier{background:transparent;color:var(--or);cursor:pointer;width:100%}
+.bouton.panier:hover{background:var(--or);color:var(--noir)}
+.bouton.panier.ajoute{background:var(--or);color:var(--noir)}
+#panierBtn{position:fixed;right:1rem;bottom:1rem;z-index:50;background:var(--or);color:var(--noir);border:1px solid var(--or);font-family:inherit;font-size:1.1rem;font-weight:600;padding:.7rem 1.1rem;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+#panierBtn:hover{background:var(--noir);color:var(--or)}
+#panierFond{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:none}
+#panierFond.ouvert{display:block}
+#panierBoite{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--noir2);border-left:1px solid var(--or-doux);display:flex;flex-direction:column;padding:1.2rem}
+#panierBoite h2{margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center}
+#panierFermer{background:none;border:0;color:var(--or);font-size:1.8rem;cursor:pointer;line-height:1;font-family:inherit}
+#panierListe{flex:1;overflow-y:auto}
+.pl{display:flex;gap:.7rem;align-items:center;padding:.6rem 0;border-bottom:1px solid #2a2a2a}
+.pl img{width:56px;height:56px;object-fit:contain;background:#fff;flex:none}
+.pl .t{flex:1;font-size:.95rem;line-height:1.25}
+.pl .t b{display:block;color:var(--or);font-weight:500;margin-top:.2rem}
+.qte{display:flex;align-items:center;gap:.3rem}
+.qte button{width:1.9rem;height:1.9rem;background:transparent;border:1px solid var(--or-doux);color:var(--or);cursor:pointer;font-family:inherit;font-size:1.1rem}
+.qte button:hover{background:var(--or);color:var(--noir)}
+.sup{background:none;border:0;color:var(--gris);cursor:pointer;font-size:1.3rem;font-family:inherit}
+#panierVide{color:var(--gris);text-align:center;margin-top:2rem}
+#panierPied{border-top:1px solid var(--or-doux);padding-top:.8rem;margin-top:.5rem}
+#panierTotal{display:flex;justify-content:space-between;font-size:1.3rem;color:var(--or);margin-bottom:.4rem}
+#panierNote{font-size:.85rem;color:var(--gris);margin-top:.6rem}
+.vider{background:none;border:0;color:var(--gris);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:.95rem;margin-top:.5rem}
+</style>
+<script>
+/* Photos intégrées au fichier (rien d'autre à envoyer sur Netlify) */
+const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
+</script>
+</head>
+<body>
+<div class="cadre"><div class="bordure">
+
+<header>
+  <div class="logo">N</div>
+  <div class="marque">NOVARIS</div>
+  <div class="filet">✦</div>
+  <p>Achat, revente, seconde vie. Chaque article est vérifié avant la mise en vente. Paiement sécurisé en ligne.</p>
+</header>
+
+<main>
+  <div class="recherche" id="boiteRecherche" role="search">
+    <div class="champ"><input type="search" id="recherche" placeholder="Rechercher une référence (ex. 42222) ou un nom…" aria-label="Rechercher un LEGO" autocomplete="off">
+    <button type="button" id="effacer" aria-label="Effacer la recherche">×</button></div>
+    <p class="recherche-info" id="resultats"></p>
+  </div>
+  <nav class="themes" id="themes" aria-label="Thèmes"></nav>
+  <div id="rayons"></div>
+  <p class="aucun" id="aucun">Aucun article ne correspond à cette recherche. Essaie avec moins de chiffres ou un autre mot.</p>
+
+  <section class="infos-achat" aria-label="Informations d'achat">
+    <div><h3>Paiement sécurisé</h3><p>Le paiement se fait sur une page Stripe : tes données bancaires ne passent jamais par ce site.</p></div>
+    <div><h3>Livraison</h3><p>Livraison standard suivie : <strong>4 à 8 jours ouvrés</strong> après ta commande, 3,90 €. Ton adresse est demandée au paiement et je t'envoie le suivi dès que le colis part.</p></div>
+    <div><h3>Une question&nbsp;?</h3><p>Écris-moi à <a href="mailto:novarys.ecvr@gmail.com">novarys.ecvr@gmail.com</a> avant d'acheter.</p></div>
+  </section>
+</main>
+
+<footer>
+  <span>NOVARIS, Lubin Echeverria</span>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="https://www.leboncoin.fr/profile/945102e7-8758-4ca0-b79f-8767f9de06de/offers">Leboncoin</a>
+    <a href="https://www.vinted.fr/member/3222625722">Vinted</a>
+  </nav>
+</footer>
+
+</div></div>
+
+
+<button id="panierBtn" type="button" aria-label="Ouvrir le panier">🛒 Panier (<span id="panierN">0</span>)</button>
+<div id="panierFond"><div id="panierBoite" role="dialog" aria-label="Panier">
+  <h2>Votre panier <button id="panierFermer" type="button" aria-label="Fermer">×</button></h2>
+  <div id="panierListe"></div><p id="panierVide">Votre panier est vide.</p>
+  <div id="panierPied">
+    <div id="panierTotal"><span>Total</span><span id="panierMontant">0,00 €</span></div>
+    <button class="bouton" id="panierPayer" type="button">Payer par carte</button>
+    <a class="bouton contact" id="panierCommande" href="#">Ou commander par e-mail</a>
+    <button class="vider" id="panierVider" type="button">Vider le panier</button>
+    <p id="panierNote">Le panier est conservé sur cet appareil et reste le même d'une page de la boutique à l'autre. La livraison standard suivie coûte 3,90 € et arrive en 4 à 8 jours ouvrés.</p>
+  </div>
+</div></div>
+<script src="nouveautes.js"></script>
+<script>
+/* ============================================================
+   TES PRODUITS : modifie uniquement cette liste.
+   - nom, prix (en euros), etat, description : du texte
+   - image : adresse d'une photo (un fichier du dossier "photos" ou une adresse web), ou "" pour aucune
+   - lien : le lien Stripe Payment Link du produit. Vide = bouton "Acheter" qui paie via la fonction Netlify (pas de lien Stripe a creer)
+   - vendu : true pour griser l'article
+   ============================================================ */
+/* Thèmes (l'ordre ci-dessous = l'ordre sur la page). Pour un nouvel article,
+   mets simplement theme: "casques" / "voitures" / "fleurs" / "disney",
+   ou crée un nouveau thème ici. */
+const THEMES = [
+  { id: "casques",  titre: "Casques de pilotes F1" },
+  { id: "voitures", titre: "Voitures Speed Champions F1" },
+  { id: "icons", titre: "Icons (collection adulte)" },
+  { id: "autos",    titre: "Autres voitures Speed Champions" },
+  { id: "technic",  titre: "Technic" },
+  { id: "cars",     titre: "Cars (Disney Pixar)" },
+  { id: "fleurs",   titre: "Fleurs et plantes (Botanicals)" },
+  { id: "disney",   titre: "Disney" },
+  { id: "harrypotter", titre: "Harry Potter" },
+  { id: "minecraft", titre: "Minecraft" },
+  { id: "noel", titre: "Décorations et cadeaux" },
+  { id: "onepiece", titre: "One Piece" },
+  { id: "looney", titre: "Looney Tunes" },
+  { id: "fortnite", titre: "Fortnite" },
+  { id: "sonic", titre: "Sonic" },
+  { id: "nintendo", titre: "Nintendo" },
+  { id: "dc", titre: "DC (Batman)" },
+  { id: "art", titre: "Art (tableaux)" },
+  { id: "marvel", titre: "Marvel" },
+  { id: "ninjago", titre: "Ninjago" },
+  { id: "starwars", titre: "Star Wars" },
+  { id: "creator", titre: "Creator" },
+  { id: "friends", titre: "Friends" },
+  { id: "city", titre: "City" },
+  { id: "speedchampions", titre: "Speed Champions" },
+  { id: "architecture", titre: "Architecture" }
+];
+
+const PRODUITS = [
+  { theme: "casques", nom: "LEGO 43022 : Casque Lewis Hamilton, Scuderia Ferrari HP", prix: 85.99, etat: "Neuf, scellé", image: PHOTOS.lego43022, lien: "https://buy.stripe.com/7sYfZh5Ic1sxeuVd5Z9k42B", vendu: false },
+  { theme: "casques", nom: "LEGO 43014 : Casque Charles Leclerc, Scuderia Ferrari HP", prix: 85.99, etat: "Neuf, scellé", image: PHOTOS.lego43014, lien: "https://buy.stripe.com/7sYcN58Uo0otaeF0jd9k42C", vendu: false },
+  { theme: "casques", nom: "LEGO 43023 : Casque Lando Norris, McLaren Mastercard F1 Team", prix: 85.99, etat: "Neuf, scellé", image: PHOTOS.lego43023, lien: "https://buy.stripe.com/4gM6oH6Mg8UZ5Yp1nh9k42D", vendu: false },
+  { theme: "casques", nom: "LEGO 43017 : Casque Oscar Piastri, McLaren Mastercard F1 Team", prix: 85.99, etat: "Neuf, scellé", image: PHOTOS.lego43017, lien: "https://buy.stripe.com/14A9AT2w08UZ0E52rl9k42E", vendu: false },
+  { theme: "casques", nom: "LEGO 43024 : Casque Ayrton Senna", prix: 85.99, etat: "Neuf, scellé", image: PHOTOS.lego43024, lien: "https://buy.stripe.com/9B600jeeI8UZ86x0jd9k42F", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77251 : McLaren F1 Team MCL38", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77251, lien: "https://buy.stripe.com/8x200j8Uo9Z3gD31nh9k42G", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77243 : Oracle Red Bull Racing RB20", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77243, lien: "https://buy.stripe.com/3cI9AT1rWb373Qh4zt9k42H", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77259 : Audi Revolut F1 Team R26", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77259, lien: "https://buy.stripe.com/00w00j6Mg4EJeuVgib9k42I", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77258 : Voiture de course F1 Academy", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77258, lien: "https://buy.stripe.com/5kQdR9eeIb375Ypea39k42J", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77246 : Voiture F1 Visa Cash App RB (Red Bull)", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77246, lien: "https://buy.stripe.com/4gM9AT2w0fjnbiJ4zt9k42K", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77242 : Ferrari SF-24", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77242, lien: "https://buy.stripe.com/aFaeVd0nSefj4Ul9TN9k42L", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77244 : Mercedes-AMG PETRONAS F1 Team W15 E Performance", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77244, lien: "https://buy.stripe.com/eVq14n0nS7QV4Ul6HB9k42M", vendu: false },
+  { theme: "voitures", nom: "LEGO Speed Champions 77248 : BWT Alpine F1 Team A524", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77248, lien: "https://buy.stripe.com/4gMcN5fiMc7b0E59TN9k42N", vendu: false },
+  { theme: "fleurs", nom: "LEGO Icons 10313 : Bouquet de fleurs sauvages", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego10313, lien: "https://buy.stripe.com/28E3cvc6A8UZ3Qhc1V9k42O", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 10374 : Bouquet de roses roses", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego10374, lien: "https://buy.stripe.com/9B6fZh0nSdbf86x2rl9k42P", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11509 : Cactus fleuri", prix: 25.99, etat: "Neuf, scellé", image: PHOTOS.lego11509, lien: "https://buy.stripe.com/3cI4gzgmQb37fyZ6HB9k42Q", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11508 : Les marguerites", prix: 12.99, etat: "Neuf, scellé", image: PHOTOS.lego11508, lien: "https://buy.stripe.com/aFaeVdeeIfjnfyZ6HB9k42R", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11510 : Magnolia", prix: 45.99, etat: "Neuf, scellé", image: PHOTOS.lego11510, lien: "https://buy.stripe.com/eVq28reeI3AF2Md5Dx9k42S", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11502 : Bouquet de tournesols", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego11502, lien: "https://buy.stripe.com/5kQ5kD1rW9Z3fyZ8PJ9k42T", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11504 : Les fleurs de lune (Peace Lily)", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego11504, lien: "https://buy.stripe.com/bJe14n0nS8UZ4Ulc1V9k42U", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11501 : Bouquet de tulipes", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego11501, lien: "https://buy.stripe.com/fZu3cv0nS8UZcmNfe79k42V", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 10348 : Bonsaï d'érable rouge du Japon", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego10348, lien: "https://buy.stripe.com/aFa5kD2w0gnrgD3fe79k42W", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 11505 : Les champignons des bois", prix: 69.99, etat: "Neuf, scellé", image: PHOTOS.lego11505, lien: "https://buy.stripe.com/4gM28r2w04EJ0E54zt9k42X", vendu: false },
+  { theme: "fleurs", nom: "LEGO Icons 40460 : Les Roses", prix: 14.99, etat: "Neuf, scellé", image: PHOTOS.lego40460, lien: "https://buy.stripe.com/7sY3cvc6A0otdqR6HB9k42Y", vendu: false },
+  { theme: "fleurs", nom: "LEGO Icons 40524 : Les Tournesols", prix: 14.99, etat: "Neuf, scellé", image: PHOTOS.lego40524, lien: "https://buy.stripe.com/7sYaEX5Ic3AF2Md8PJ9k42Z", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 10368 : Le chrysanthème", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego10368, lien: "https://buy.stripe.com/8x2cN53A44EJ0E50jd9k430", vendu: false },
+  { theme: "fleurs", nom: "LEGO Icons 10369 : Les fleurs de prunier", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego10369, lien: "https://buy.stripe.com/cNi14nc6A4EJ9aB4zt9k431", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 10344 : Le bambou de la chance", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego10344, lien: "https://buy.stripe.com/4gMfZh4E80otaeFgib9k432", vendu: false },
+  { theme: "fleurs", nom: "LEGO Botanicals 10343 : L’orchidée miniature", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego10343, lien: "https://buy.stripe.com/dRm7sLb2wgnrfyZ1nh9k433", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43249 : Stitch", prix: 59.99, etat: "Neuf, scellé", image: PHOTOS.lego43249, lien: "https://buy.stripe.com/8x27sL9Ys7QVfyZ1nh9k434", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43286 : Marie des Aristochats", prix: 34.99, etat: "Neuf, scellé", image: PHOTOS.lego43286, lien: "https://buy.stripe.com/4gM00j1rW0ot2Mdc1V9k435", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43257 : Angel (Stitch)", prix: 59.99, etat: "Neuf, scellé", image: PHOTOS.lego43257, lien: "https://buy.stripe.com/14A9AT6Mg2wB0E54zt9k436", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43300 : Figurine Winnie l'Ourson", prix: 135.99, etat: "Neuf, scellé", image: PHOTOS.lego43300, lien: "https://buy.stripe.com/eVqaEX1rW9Z3dqR3vp9k437", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43296 : Scrump et Stitch", prix: 62.99, etat: "Neuf, scellé", image: PHOTOS.lego43296, lien: "https://buy.stripe.com/7sY14n4E8gnrcmNfe79k438", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43260 : L'île amusante de Vaiana", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego43260, lien: "https://buy.stripe.com/6oUfZhfiMgnr86x8PJ9k439", vendu: false },
+  { theme: "disney", nom: "LEGO Disney 43272 : Heihei, le coq de Vaiana", prix: 35.99, etat: "Neuf, scellé", image: PHOTOS.lego43272, lien: "https://buy.stripe.com/00wbJ13A46MRgD3aXR9k43a", vendu: false },
+  { theme: "cars", nom: "LEGO Speed Champions 77255 : Flash McQueen", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77255, lien: "https://buy.stripe.com/7sYaEX9Ys7QVgD33vp9k43b", vendu: false },
+  { theme: "architecture", nom: "LEGO Architecture 21066 : New York, The Big Apple", prix: 132.99, etat: "Neuf, scellé", image: PHOTOS.lego21066, lien: "https://buy.stripe.com/dRmbJ18Uo4EJ4Ulfe79k43c", vendu: false },
+  { theme: "minecraft", nom: "LEGO Minecraft 21582 : Poule chevauchée", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego21582, lien: "https://buy.stripe.com/28EfZhc6A0ot3Qhc1V9k43d", vendu: false },
+  { theme: "minecraft", nom: "LEGO Minecraft 21592 : L’attaque du désert du Poulet chevauché", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego21592, lien: "https://buy.stripe.com/9B67sL2w05INfyZ6HB9k43e", vendu: false },
+  { theme: "minecraft", nom: "LEGO Minecraft 21586 : Le Jardin Pâle", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego21586, lien: "https://buy.stripe.com/7sY00j2w0c7bcmNaXR9k43f", vendu: false },
+  { theme: "minecraft", nom: "LEGO Minecraft 21585 : La Ferme à Poulet", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego21585, lien: "https://buy.stripe.com/aFaaEX3A46MR72t7LF9k43g", vendu: false },
+  { theme: "noel", nom: "LEGO Iconic 40812 : Bonhommes de neige (décorations)", prix: 11.99, etat: "Neuf, scellé", image: PHOTOS.lego40812, lien: "https://buy.stripe.com/dRmaEX1rW2wB1I93vp9k43h", vendu: false },
+  { theme: "noel", nom: "LEGO Iconic 40814 : Bébé éléphant dans le ciel", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego40814, lien: "https://buy.stripe.com/6oUdR97Qkb373Qh2rl9k43i", vendu: false },
+  { theme: "noel", nom: "LEGO Iconic 40815 : Gâteau d’anniversaire", prix: 14.99, etat: "Neuf, scellé", image: PHOTOS.lego40815, lien: "https://buy.stripe.com/6oUeVd4E89Z35Yp1nh9k43j", vendu: false },
+  { theme: "noel", nom: "LEGO Iconic 40807 : Chiffres d’anniversaire", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego40807, lien: "https://buy.stripe.com/dRmaEX3A47QV72tgib9k43k", vendu: false },
+  { theme: "noel", nom: "LEGO Icons 40638 : Décoration en forme de cœur", prix: 12.99, etat: "Neuf, scellé", image: PHOTOS.lego40638, lien: "https://buy.stripe.com/5kQ4gz0nS7QVbiJ3vp9k43l", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75639 : Le bateau pirate Vogue Merry", prix: 123.99, etat: "Neuf, scellé", image: PHOTOS.lego75639, lien: "https://buy.stripe.com/6oUaEX7Qkdbf1I9d5Z9k43m", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75642 : L’affrontement avec le capitaine Smoker", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego75642, lien: "https://buy.stripe.com/fZu6oH0nS1sx5Yp4zt9k43n", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75644 : Dorry contre Brogy – Les géants de Little Garden", prix: 74.99, etat: "Neuf, scellé", image: PHOTOS.lego75644, lien: "https://buy.stripe.com/7sYcN52w01sxaeF3vp9k43o", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75643 : Tony Tony Chopper", prix: 63.99, etat: "Neuf, scellé", image: PHOTOS.lego75643, lien: "https://buy.stripe.com/9B68wP8UofjneuV3vp9k43p", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75641 : Le repaire du docteur Hiluluk", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego75641, lien: "https://buy.stripe.com/dRm5kDgmQ1sx86xea39k43q", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75646 : Le navire de la marine de Garp", prix: 162.99, etat: "Neuf, scellé", image: PHOTOS.lego75646, lien: "https://buy.stripe.com/3cIaEX3A48UZgD32rl9k43r", vendu: false },
+  { theme: "onepiece", nom: "LEGO One Piece 75645 : Bataille au château de Drum", prix: 92.99, etat: "Neuf, scellé", image: PHOTOS.lego75645, lien: "https://buy.stripe.com/4gM9AT6Mg3AFbiJ3vp9k43s", vendu: false },
+  { theme: "looney", nom: "LEGO Looney Tunes 40824 : Titi Amoureux (modèle à exposer)", prix: 32.99, etat: "Neuf, scellé", image: PHOTOS.lego40824, lien: "https://buy.stripe.com/cNi3cv2w04EJ5Yp7LF9k43t", vendu: false },
+  { theme: "fortnite", nom: "LEGO Fortnite 77075 : Le camp de Banane et Mécano", prix: 19.99, etat: "Neuf, scellé", image: PHOTOS.lego77075, lien: "https://buy.stripe.com/fZu6oH6Mg3AF4Ulgib9k43u", vendu: false },
+  { theme: "sonic", nom: "LEGO Sonic 77001 : Conflit au feu de camp", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego77001, lien: "https://buy.stripe.com/dRmaEX8Uo7QV0E58PJ9k43v", vendu: false },
+  { theme: "nintendo", nom: "LEGO 72046 : Game Boy", prix: 55.99, etat: "Neuf, scellé", image: PHOTOS.lego72046, lien: "https://buy.stripe.com/aFaaEXc6Agnr1I9c1V9k43w", vendu: false },
+  { theme: "nintendo", nom: "LEGO Super Mario 72032 : Mario Kart Standard", prix: 18.99, etat: "Neuf, scellé", image: PHOTOS.lego72032, lien: "https://buy.stripe.com/5kQ28rfiM6MR86xgib9k43x", vendu: false },
+  { theme: "dc", nom: "LEGO DC 76330 : Logo de Batman", prix: 73.99, etat: "Neuf, scellé", image: PHOTOS.lego76330, lien: "https://buy.stripe.com/28E3cv3A4fjngD3ea39k43y", vendu: false },
+  { theme: "dc", nom: "LEGO DC 76331 : Batmobile Batman v Superman", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego76331, lien: "https://buy.stripe.com/eVq7sLc6Ab37euV3vp9k43z", vendu: false },
+  { theme: "icons", nom: "LEGO Icons 10353 : Williams Racing FW14B et Nigel Mansell", prix: 75.99, etat: "Neuf, scellé", image: PHOTOS.lego10353, lien: "https://buy.stripe.com/7sY8wPgmQ3AFaeF2rl9k43A", vendu: false },
+  { theme: "icons", nom: "LEGO Icons 10359 : Jardin andalou (Fountain Garden)", prix: 95.99, etat: "Neuf, scellé", image: PHOTOS.lego10359, lien: "https://buy.stripe.com/fZu5kD7QkfjncmN0jd9k43B", vendu: false },
+  { theme: "art", nom: "LEGO Art 31218 : Les cerisiers en fleurs", prix: 112.99, etat: "Neuf, scellé", image: PHOTOS.lego31218, lien: "https://buy.stripe.com/6oUfZh4E8c7b4Ul6HB9k43C", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77264 : Jaguar F-Type Project 7 et Land Rover Defender Classic", prix: 47.99, etat: "Neuf, scellé", image: PHOTOS.lego77264, lien: "https://buy.stripe.com/4gMbJ10nS0otfyZ3vp9k43D", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77257 : McLaren W1", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77257, lien: "https://buy.stripe.com/00w5kDfiMc7bfyZ9TN9k43E", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77254 : Ferrari SF90 XX Stradale", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77254, lien: "https://buy.stripe.com/bJeaEXdaE3AF4Ul8PJ9k43F", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77253 : Bugatti Vision Gran Turismo", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77253, lien: "https://buy.stripe.com/9B68wPc6Agnr0E51nh9k43G", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77240 : Bugatti Centodieci", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego77240, lien: "https://buy.stripe.com/bJe3cveeI8UZ5Yp3vp9k43H", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 76934 : Ferrari F40 Supercar", prix: 24.99, etat: "Neuf, scellé", image: PHOTOS.lego76934, lien: "https://buy.stripe.com/fZu9ATdaE6MRaeF9TN9k43I", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77238 : Lamborghini Revuelto et Huracán STO", prix: 45.99, etat: "Neuf, scellé", image: PHOTOS.lego77238, lien: "https://buy.stripe.com/28E7sL4E8dbf72t0jd9k43J", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77239 : Porsche 911 GT3 RS", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77239, lien: "https://buy.stripe.com/9B600jc6A1sxbiJ9TN9k43K", vendu: false },
+  { theme: "autos", nom: "LEGO Speed Champions 77237 : Dodge Challenger SRT Hellcat", prix: 23.99, etat: "Neuf, scellé", image: PHOTOS.lego77237, lien: "https://buy.stripe.com/dRm28rb2wgnr72t9TN9k43L", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42204 : Fast & Furious Toyota Supra MK4", prix: 53.99, etat: "Neuf, scellé", image: PHOTOS.lego42204, lien: "https://buy.stripe.com/28E6oH4E8efjeuV3vp9k43M", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42227 : Jeep Wrangler Rubicon", prix: 60.99, etat: "Neuf, scellé", image: PHOTOS.lego42227, lien: "https://buy.stripe.com/5kQfZh0nS8UZ72taXR9k43N", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42224 : Porsche 911 GT3 R Rexy (AO Racing)", prix: 132.99, etat: "Neuf, scellé", image: PHOTOS.lego42224, lien: "https://buy.stripe.com/aFa7sLeeIfjn5Ypfe79k43O", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42226 : BMW M4 GT3 EVO", prix: 57.99, etat: "Neuf, scellé", image: PHOTOS.lego42226, lien: "https://buy.stripe.com/3cI7sL6Mg2wB5Yp9TN9k43P", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42222 : Bugatti Chiron Pur Sport", prix: 57.99, etat: "Neuf, scellé", image: PHOTOS.lego42222, lien: "https://buy.stripe.com/aFa14n3A41sx2Md7LF9k43Q", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42225 : Moto jaune", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego42225, lien: "https://buy.stripe.com/28EbJ19Ys7QV9aBaXR9k43R", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42219 : Monster Jam Grave Digger", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego42219, lien: "https://buy.stripe.com/3cI4gz8UognrcmN7LF9k43S", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42220 : Monster Jam Sparkle Smash", prix: 26.99, etat: "Neuf, scellé", image: PHOTOS.lego42220, lien: "https://buy.stripe.com/14AeVd3A41sxcmNc1V9k43T", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42171 : Mercedes-AMG F1 W14 E Performance (échelle 1:8)", prix: 207.99, etat: "Neuf, scellé", image: PHOTOS.lego42171, lien: "https://buy.stripe.com/eVq6oH0nS2wBcmN6HB9k43U", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42197 : Tractopelle", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego42197, lien: "https://buy.stripe.com/9B67sL6Mg7QVbiJea39k43V", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42203 : Camion benne", prix: 46.99, etat: "Neuf, scellé", image: PHOTOS.lego42203, lien: "https://buy.stripe.com/dRm14nb2w9Z3euVc1V9k43W", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42200 : Monster Jam ThunderROARus", prix: 25.99, etat: "Neuf, scellé", image: PHOTOS.lego42200, lien: "https://buy.stripe.com/bJedR9gmQ7QVcmNgib9k43X", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42236 : Custom Garage Ford Mustang GT", prix: 84.99, etat: "Neuf, scellé", image: PHOTOS.lego42236, lien: "https://buy.stripe.com/00wdR99Ysc7beuV8PJ9k43Y", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76459 : Hagrid et Harry, la fuite de Privet Drive", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego76459, lien: "https://buy.stripe.com/8x2cN53A44EJ0E55Dx9k43Z", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76460 : La cérémonie du Choixpeau magique", prix: 12.99, etat: "Neuf, scellé", image: PHOTOS.lego76460, lien: "https://buy.stripe.com/aFaaEXeeI8UZ0E5fe79k440", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76474 : Les plantes de la serre de Poudlard", prix: 92.99, etat: "Neuf, scellé", image: PHOTOS.lego76474, lien: "https://buy.stripe.com/5kQ00j8Uo9Z30E55Dx9k441", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76471 : Les boutiques de l'allée des Embrumes", prix: 92.99, etat: "Neuf, scellé", image: PHOTOS.lego76471, lien: "https://buy.stripe.com/9B63cveeIfjnbiJea39k442", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76419 : Le château et le domaine de Poudlard", prix: 163.99, etat: "Neuf, scellé", image: PHOTOS.lego76419, lien: "https://buy.stripe.com/dRm5kD2w02wB2Md2rl9k443", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76469 : Dobby l'elfe libre", prix: 29.99, etat: "Neuf, scellé", image: PHOTOS.lego76469, lien: "https://buy.stripe.com/bJeaEXfiMgnrcmN6HB9k444", vendu: false },
+  { theme: "harrypotter", nom: "LEGO Harry Potter 76424 : La Ford Anglia volante", prix: 12.99, etat: "Neuf, scellé", image: PHOTOS.lego76424, lien: "https://buy.stripe.com/7sY5kD1rW2wBcmN8PJ9k445", vendu: false },
+  { theme: "marvel", nom: "LEGO Marvel 11211 : Loki contre la Team Iron Man", prix: 45.99, etat: "Neuf, scellé", image: PHOTOS.lego11211, lien: "https://buy.stripe.com/cNi8wPdaEgnr0E5d5Z9k446", vendu: false },
+  { theme: "marvel", nom: "LEGO Marvel 76343 : Combat Hulkbuster contre Hulk", prix: 45.99, etat: "Neuf, scellé", image: PHOTOS.lego76343, lien: "https://buy.stripe.com/00w5kD1rW5INdqR6HB9k447", vendu: false },
+  { theme: "marvel", nom: "LEGO Marvel 76338 : Combat de robots Spider-Man contre Docteur Octopus", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego76338, lien: "https://buy.stripe.com/4gMcN54E87QV5Yp4zt9k500", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71866 : Présentoir de figurines, 15e anniversaire (édition limitée)", prix: 35.99, etat: "Neuf, scellé", image: PHOTOS.lego71866, lien: "https://buy.stripe.com/6oU14n6Mg2wB3Qhc1V9k501", vendu: false },
+  { theme: "starwars", nom: "LEGO Star Wars 75441 : Croiseur d'attaque de classe Venator", prix: 75.99, etat: "Neuf, scellé", image: PHOTOS.lego75441, lien: "https://buy.stripe.com/28E00j9Ys3AF0E5gib9k502", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31390 : Tableau floral (3 en 1)", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego31390, lien: "https://buy.stripe.com/dRm4gzeeIgnreuV0jd9k503", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42682 : La cabane dans la nature", prix: 22.99, etat: "Neuf, scellé", image: PHOTOS.lego42682, lien: "https://buy.stripe.com/bJeaEXdaE4EJcmN3vp9k504", vendu: false },
+  { theme: "city", nom: "LEGO City 60497 : La station de lavage automatique", prix: 49.99, etat: "Neuf, scellé", image: PHOTOS.lego60497, lien: "https://buy.stripe.com/6oUbJ1c6A6MRcmN6HB9k505", vendu: false },
+  { theme: "city", nom: "LEGO City 60443 : Le stand F1 avec l'équipe et la voiture Ferrari", prix: 29.99, etat: "Neuf, scellé", image: PHOTOS.lego60443, lien: "https://buy.stripe.com/7sY8wPeeI5IN3QhaXR9k506", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42206 : Voiture de course F1 Oracle Red Bull Racing RB20", prix: 210.99, etat: "Neuf, scellé", image: PHOTOS.lego42206, lien: "https://buy.stripe.com/6oU9ATdaE2wB5Yp5Dx9k507", vendu: false },
+  { theme: "city", nom: "LEGO City 60400 : Les karts et les pilotes de course", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60400, lien: "https://buy.stripe.com/bJe7sL7Qk3AF3Qh4zt9k508", vendu: false },
+  { theme: "city", nom: "LEGO City 60414 : La caserne et le camion de pompiers", prix: 72.99, etat: "Neuf, scellé", image: PHOTOS.lego60414, lien: "https://buy.stripe.com/9B6aEX0nSgnr72t1nh9k509", vendu: false },
+  { theme: "city", nom: "LEGO City 60455 : La course-poursuite en moto de police", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60455, lien: "https://buy.stripe.com/bJe6oH7Qkdbf72tea39k50a", vendu: false },
+  { theme: "city", nom: "LEGO City 60451 : L'ambulance de secours", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego60451, lien: "https://buy.stripe.com/dRmfZh2w0fjn9aB2rl9k50b", vendu: false },
+  { theme: "city", nom: "LEGO City 60447 : Le camion 4x4 tout-terrain", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego60447, lien: "https://buy.stripe.com/dRm7sLb2w0ot1I95Dx9k50c", vendu: false },
+  { theme: "city", nom: "LEGO City 60454 : Le camping-car des aventures", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego60454, lien: "https://buy.stripe.com/28E6oH9Ys7QV0E53vp9k50d", vendu: false },
+  { theme: "city", nom: "LEGO City 60464 : Voitures de course F1 Williams Racing et Haas", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego60464, lien: "https://buy.stripe.com/28E00j3A49Z39aBgib9k50e", vendu: false },
+  { theme: "city", nom: "LEGO City 60481 : Véhicule camion de police (Rides)", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60481, lien: "https://buy.stripe.com/5kQ4gz8Uo8UZ4Ulgib9k50f", vendu: false },
+  { theme: "city", nom: "LEGO City 60482 : Véhicule camion de pompiers (Rides)", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60482, lien: "https://buy.stripe.com/cNifZh7Qk5IN86xd5Z9k50g", vendu: false },
+  { theme: "city", nom: "LEGO City 60483 : Véhicule chargeuse de chantier (Rides)", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60483, lien: "https://buy.stripe.com/9B6fZh5Ic9Z34Ulea39k50h", vendu: false },
+  { theme: "city", nom: "LEGO City 60485 : Le hot rod", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60485, lien: "https://buy.stripe.com/3cIdR9b2wdbf86x6HB9k50i", vendu: false },
+  { theme: "city", nom: "LEGO City 60484 : Véhicule de course de jeu vidéo (Rides)", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego60484, lien: "https://buy.stripe.com/dRm5kDb2w4EJ9aBc1V9k50j", vendu: false },
+  { theme: "city", nom: "LEGO City 60487 : Le taxi jaune", prix: 14.99, etat: "Neuf, scellé", image: PHOTOS.lego60487, lien: "https://buy.stripe.com/5kQ9AT7Qkdbf9aB0jd9k50k", vendu: false },
+  { theme: "city", nom: "LEGO City 60490 : La déneigeuse", prix: 22.99, etat: "Neuf, scellé", image: PHOTOS.lego60490, lien: "https://buy.stripe.com/eVq4gz0nS0otcmNd5Z9k50l", vendu: false },
+  { theme: "city", nom: "LEGO City 60488 : Le food-truck de frites", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego60488, lien: "https://buy.stripe.com/dRmdR9b2wgnr3Qh4zt9k50m", vendu: false },
+  { theme: "city", nom: "LEGO City 60479 : Le fourgon pénitentiaire", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego60479, lien: "https://buy.stripe.com/3cI7sL1rW8UZeuV1nh9k50n", vendu: false },
+  { theme: "city", nom: "LEGO City 60489 : Le jet contre la voiture de course", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego60489, lien: "https://buy.stripe.com/dRmdR92w01sx3Qh4zt9k50o", vendu: false },
+  { theme: "city", nom: "LEGO City 60500 : Le van LEGO", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego60500, lien: "https://buy.stripe.com/14A7sL6MgdbfeuVea39k50p", vendu: false },
+  { theme: "city", nom: "LEGO City 60505 : Avion, camion et aéroglisseur (Mix & Match)", prix: 63.99, etat: "Neuf, scellé", image: PHOTOS.lego60505, lien: "https://buy.stripe.com/4gM6oH4E8gnr2Md5Dx9k50q", vendu: false },
+  { theme: "city", nom: "LEGO City 60478 : La bétonnière", prix: 35.99, etat: "Neuf, scellé", image: PHOTOS.lego60478, lien: "https://buy.stripe.com/28E5kDb2wgnrdqR8PJ9k50r", vendu: false },
+  { theme: "city", nom: "LEGO City 60499 : Le camion de pompiers de l'aéroport", prix: 63.99, etat: "Neuf, scellé", image: PHOTOS.lego60499, lien: "https://buy.stripe.com/14A5kD9Ys5IN9aB2rl9k50s", vendu: false },
+  { theme: "city", nom: "LEGO City 60502 : L'aéroport et l'avion", prix: 92.99, etat: "Neuf, scellé", image: PHOTOS.lego60502, lien: "https://buy.stripe.com/fZu7sLeeI5IN2Md0jd9k50t", vendu: false },
+  { theme: "city", nom: "LEGO City 60493 : Camion de F1 avec voiture de course de F1 Audi", prix: 40.99, etat: "Neuf, scellé", image: PHOTOS.lego60493, lien: "https://buy.stripe.com/eVq3cveeI1sx1I95Dx9k50u", vendu: false },
+  { theme: "city", nom: "LEGO City 60492 : L'avion de tourisme", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego60492, lien: "https://buy.stripe.com/9B6fZh4E8efjfyZ2rl9k50v", vendu: false },
+  { theme: "city", nom: "LEGO City 60496 : La pizzeria et ses véhicules de livraison", prix: 45.99, etat: "Neuf, scellé", image: PHOTOS.lego60496, lien: "https://buy.stripe.com/9B64gzfiM6MRcmNea39k50w", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42693 : Le fleuriste", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego42693, lien: "https://buy.stripe.com/aFaeVdfiMfjn2Md4zt9k50x", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42610 : Le karaoké (dès 6 ans)", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego42610, lien: "https://buy.stripe.com/aFa14n2w08UZ5Yp6HB9k50y", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42649 : La confiserie de Heartlake City", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego42649, lien: "https://buy.stripe.com/00w8wPfiM5INgD33vp9k50z", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42692 : Le stand de glaces avec ballons", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego42692, lien: "https://buy.stripe.com/3cI3cv8Uo8UZ72t0jd9k50A", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42681 : Le bateau d'aventure axolotl", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego42681, lien: "https://buy.stripe.com/fZu5kD2w06MR5Yp4zt9k50B", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42695 : La remorque du cheval et du poulain", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego42695, lien: "https://buy.stripe.com/cNibJ1daE0ot1I95Dx9k50C", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42679 : L'hôtel des lapins", prix: 22.99, etat: "Neuf, scellé", image: PHOTOS.lego42679, lien: "https://buy.stripe.com/4gMaEXeeI2wB86x7LF9k50D", vendu: false },
+  { theme: "friends", nom: "LEGO Friends 42678 : Le van d'accessoires pour animaux", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego42678, lien: "https://buy.stripe.com/9B64gz1rW0ot9aBfe79k50E", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 40647 : Fleurs de lotus", prix: 12.99, etat: "Neuf, scellé", image: PHOTOS.lego40647, lien: "https://buy.stripe.com/eVqdR97Qk4EJaeF7LF9k50F", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31149 : Fleurs dans l'arrosoir (3 en 1)", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego31149, lien: "https://buy.stripe.com/7sY8wP3A4c7bbiJea39k50G", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31159 : L'araignée surprenante (3 en 1)", prix: 12.99, etat: "Neuf, scellé", image: PHOTOS.lego31159, lien: "https://buy.stripe.com/9B66oH7Qk5INeuVd5Z9k50H", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31380 : Console de jeu rétro (3 en 1)", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego31380, lien: "https://buy.stripe.com/28EdR93A4c7b2Md7LF9k50I", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31382 : Adorable chiot joueur (3 en 1)", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego31382, lien: "https://buy.stripe.com/28EbJ1eeI8UZ1I95Dx9k50J", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31384 : Colibri coloré (3 en 1)", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego31384, lien: "https://buy.stripe.com/aFa8wP5Ic5INdqR6HB9k50K", vendu: false },
+  { theme: "creator", nom: "LEGO Creator 31392 : Décoration musicale, piano et chat (3 en 1)", prix: 37.99, etat: "Neuf, scellé", image: PHOTOS.lego31392, lien: "https://buy.stripe.com/cNi14n0nS4EJfyZ9TN9k50L", vendu: false },
+  { theme: "starwars", nom: "LEGO Star Wars 75444 : L'attaque de l'AT-RT", prix: 40.99, etat: "Neuf, scellé", image: PHOTOS.lego75444, lien: "https://buy.stripe.com/3cIeVd8Uo9Z39aBaXR9k50M", vendu: false },
+  { theme: "starwars", nom: "LEGO Star Wars 75436 : Le Mandalorien et le speeder bike de Grogu", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego75436, lien: "https://buy.stripe.com/14A4gz4E84EJ4UlaXR9k50N", vendu: false },
+  { theme: "starwars", nom: "LEGO Star Wars 75443 : La ferme de Grogu", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego75443, lien: "https://buy.stripe.com/5kQeVd5Ic7QV1I98PJ9k50O", vendu: false },
+  { theme: "starwars", nom: "LEGO Star Wars 75437 : Le speeder de Cobb Vanth", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego75437, lien: "https://buy.stripe.com/8x200j7Qk5INfyZ0jd9k50P", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71780 : Voiture de course Ninja EVO de Kai (véhicule transformable, dès 6 ans)", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego71780, lien: "https://buy.stripe.com/fZufZheeIgnreuVfe79k50Q", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71828 : Véhicule de course à rétrofriction de Lloyd", prix: 22.99, etat: "Neuf, scellé", image: PHOTOS.lego71828, lien: "https://buy.stripe.com/5kQ7sL1rW5INeuV8PJ9k50R", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71849 : Nya contre la toupie du monstre mutant", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego71849, lien: "https://buy.stripe.com/9B69AT9Ysc7b4Ulea39k50S", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71850 : Lloyd contre la toupie du monstre de terre", prix: 9.99, etat: "Neuf, scellé", image: PHOTOS.lego71850, lien: "https://buy.stripe.com/6oU3cv7Qkb37aeFea39k50T", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71853 : Combat de robot dragon de Jay", prix: 17.99, etat: "Neuf, scellé", image: PHOTOS.lego71853, lien: "https://buy.stripe.com/6oUaEX5Ic0ot9aB1nh9k50U", vendu: false },
+  { theme: "ninjago", nom: "LEGO Ninjago 71864 : Véhicules combinables de Kai et Cole", prix: 25.99, etat: "Neuf, scellé", image: PHOTOS.lego71864, lien: "https://buy.stripe.com/dRmdR92w0efj4Ul7LF9k50V", vendu: false },
+  { theme: "city", nom: "LEGO City 60445 : Le camion transporteur F1 avec les voitures RB20 et AMR24", prix: 95.99, etat: "Neuf, scellé", image: PHOTOS.lego60445, lien: "https://buy.stripe.com/cNi6oHfiM2wB9aB3vp9k50W", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42207 : Ferrari SF-24 F1", prix: 205.99, etat: "Neuf, scellé", image: PHOTOS.lego42207, lien: "https://buy.stripe.com/fZucN56Mg2wB4Ul0jd9k50X", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42141 : Voiture de course McLaren Formule 1", prix: 195.99, etat: "Neuf, scellé", image: PHOTOS.lego42141, lien: "https://buy.stripe.com/7sYbJ1gmQfjn86x6HB9k50Y", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42240 : Voiture de course F1 Aston Martin Aramco AMR25", prix: 205.99, etat: "Neuf, scellé", image: PHOTOS.lego42240, lien: "https://buy.stripe.com/fZu9AT7Qk8UZcmN6HB9k50Z", vendu: false },
+  { theme: "icons", nom: "LEGO Icons 11375 : La Ferrari F2004 et Michael Schumacher", prix: 90.99, etat: "Neuf, scellé", image: PHOTOS.lego11375, lien: "https://buy.stripe.com/9B6fZhdaE1sx3Qh6HB9k510", vendu: false },
+  { theme: "icons", nom: "LEGO Icons 10330 : McLaren MP4/4 et Ayrton Senna", prix: 75.99, etat: "Neuf, scellé", image: PHOTOS.lego10330, lien: "https://buy.stripe.com/5kQ8wP7Qk6MRgD33vp9k511", vendu: false },
+  { theme: "speedchampions", nom: "LEGO Speed Champions 77261 : Ferrari 499P", prix: 27.99, etat: "Neuf, scellé", image: PHOTOS.lego77261, lien: "https://buy.stripe.com/eVqeVd5IcefjdqRfe79k512", vendu: false },
+  { theme: "technic", nom: "LEGO Technic 42228 : Voiture de course F1 McLaren MCL39", prix: 205.99, etat: "Neuf, scellé", image: PHOTOS.lego42228, lien: "https://buy.stripe.com/eVq3cv8Uo0ot72tea39k513", vendu: false }
+];
+
+// Articles ajoutes via nouveautes.js (voir ce fichier)
+if (typeof NOUVEAUTES !== "undefined") {
+  (NOUVEAUTES.themes || []).forEach(t => { if (!THEMES.some(x => x.id === t.id)) THEMES.push(t); });
+  (NOUVEAUTES.produits || []).forEach(p => PRODUITS.push(Object.assign({ etat: "Neuf, scellé", lien: "", vendu: false }, p)));
+  PRODUITS.forEach(p => { const m = (NOUVEAUTES.modifs || {})[p.nom]; if (m) Object.assign(p, m); });
+}
+
+const EMAIL = "novarys.ecvr@gmail.com";
+const rayons = document.getElementById("rayons");
+const navThemes = document.getElementById("themes");
+
+function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt!==undefined) e.textContent = txt; return e; }
+
+function carteProduit(p){
+  const carte = el("article", "produit" + (p.vendu ? " vendu" : ""));
+  carte._produit = p;
+
+  const visuel = el("div", "visuel");
+  if (p.image) { const img = el("img"); img.src = p.image; img.alt = p.nom; img.loading = "lazy"; visuel.appendChild(img); }
+  else visuel.appendChild(el("span", "", "N"));
+
+  const infos = el("div", "infos");
+  infos.appendChild(el("h3", "", p.nom));
+  if (p.etat) infos.appendChild(el("div", "etat", p.etat));
+  infos.appendChild(el("div", "prix", p.prix == null ? "Prix à venir" : p.prix.toLocaleString("fr-FR", { style: "currency", currency: "EUR" })));
+
+  let btn;
+  if (p.vendu) { btn = el("span", "bouton", "Vendu"); }
+  else if (p.lien) { btn = el("a", "bouton", "Acheter"); btn.href = p.lien; btn.rel = "noopener"; }
+  else if (p.prix != null) {
+    btn = el("button", "bouton", "Acheter"); btn.type = "button";
+    btn.onclick = async function(){
+      btn.disabled = true; btn.textContent = "Redirection vers le paiement…";
+      try {
+        const r = await fetch("/.netlify/functions/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: [{ nom: p.nom, qte: 1 }] }) });
+        const j = await r.json();
+        if (!r.ok || !j.url) throw new Error(j.erreur || "Erreur");
+        location.href = j.url;
+      } catch (e) {
+        alert("Le paiement n'a pas pu démarrer : " + e.message + "\nVous pouvez utiliser « Demander cet article » par e-mail.");
+        btn.disabled = false; btn.textContent = "Acheter";
+      }
+    };
+  }
+  else { btn = el("a", "bouton contact", "Demander cet article");
+         btn.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Article : " + p.nom); }
+  infos.appendChild(btn);
+
+  carte.append(visuel, infos);
+  return carte;
+}
+
+THEMES.forEach(t => {
+  const liste = PRODUITS.filter(p => p.theme === t.id);
+  if (!liste.length) return;
+  const rayon = el("section", "rayon"); rayon.id = t.id;
+  rayon.appendChild(el("h2", "", t.titre + " (" + liste.length + ")"));
+  const g = el("div", "grille");
+  liste.forEach(p => g.appendChild(carteProduit(p)));
+  rayon.appendChild(g);
+  rayons.appendChild(rayon);
+  const lien = el("a", "", t.titre); lien.href = "#" + t.id;
+  navThemes.appendChild(lien);
+});
+
+/* ---- Recherche : par référence (ex. 42222) ou par mot ---- */
+(function(){
+  const champ = document.getElementById("recherche");
+  const boite = document.getElementById("boiteRecherche");
+  const effacer = document.getElementById("effacer");
+  const infoRes = document.getElementById("resultats");
+  const aucun = document.getElementById("aucun");
+  const norm = t => (t || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const titres = {}; THEMES.forEach(t => titres[t.id] = t.titre);
+  const rayonsEls = Array.from(document.querySelectorAll(".rayon"));
+  const liens = Array.from(navThemes.querySelectorAll("a"));
+
+  function filtrer(){
+    const brut = champ.value.trim();
+    boite.classList.toggle("rempli", brut.length > 0);
+    const mots = norm(brut).split(/[\s,;]+/).filter(Boolean);
+    const seulementChiffres = mots.length > 0 && mots.every(m => /^\d+$/.test(m));
+    let total = 0, visibles = 0;
+    rayonsEls.forEach((rayon, i) => {
+      const cartes = Array.from(rayon.querySelectorAll(".produit"));
+      let n = 0;
+      cartes.forEach(c => {
+        const p = c._produit;
+        const texte = norm(p.nom + " " + (titres[p.theme] || ""));
+        let ok = true;
+        if (mots.length) ok = seulementChiffres ? mots.some(m => texte.includes(m)) : mots.every(m => texte.includes(m));
+        c.classList.toggle("masque", !ok);
+        if (ok) n++;
+      });
+      total += cartes.length; visibles += n;
+      rayon.classList.toggle("masque", n === 0);
+      if (liens[i]) liens[i].classList.toggle("masque", n === 0);
+      const h2 = rayon.querySelector("h2");
+      const base = (h2.dataset.base = h2.dataset.base || h2.textContent.replace(/\s*\(\d+\)\s*$/, ""));
+      h2.textContent = base + " (" + (mots.length ? n : cartes.length) + ")";
+    });
+    if (mots.length) infoRes.textContent = visibles === 0 ? "" : visibles + (visibles > 1 ? " articles trouvés" : " article trouvé") + " sur " + total;
+    else infoRes.textContent = total + " articles en boutique";
+    aucun.style.display = (mots.length && visibles === 0) ? "block" : "none";
+  }
+
+  champ.addEventListener("input", filtrer);
+  champ.addEventListener("keydown", e => { if (e.key === "Escape") { champ.value = ""; filtrer(); } });
+  effacer.addEventListener("click", () => { champ.value = ""; filtrer(); champ.focus(); });
+  filtrer();
+})();
+
+/* ---- Panier ---- */
+(function(){
+  const CLE = "novaris_panier";
+  const eur = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+  const IMG = {}; PRODUITS.forEach(p => { if (p.image) IMG[p.nom] = p.image; });
+  function lire(){ try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch(e){ return window.__panier || []; } }
+  function ecrire(l){ window.__panier = l; try { localStorage.setItem(CLE, JSON.stringify(l)); } catch(e){} }
+  const fond = document.getElementById("panierFond");
+  function dessiner(){
+    const l = lire(), liste = document.getElementById("panierListe");
+    liste.textContent = "";
+    let total = 0, n = 0;
+    l.forEach((a, i) => {
+      total += a.prix * a.qte; n += a.qte;
+      const r = el("div", "pl");
+      if (IMG[a.nom]) { const im = el("img"); im.src = IMG[a.nom]; im.alt = ""; r.appendChild(im); }
+      const t = el("div", "t", a.nom); t.appendChild(el("b", "", eur(a.prix)));
+      const q = el("div", "qte");
+      const moins = el("button", "", "−"), plus = el("button", "", "+");
+      moins.type = plus.type = "button";
+      moins.onclick = () => { const x = lire(); x[i].qte--; if (x[i].qte < 1) x.splice(i, 1); ecrire(x); dessiner(); };
+      plus.onclick = () => { const x = lire(); x[i].qte++; ecrire(x); dessiner(); };
+      q.append(moins, el("span", "", String(a.qte)), plus);
+      const s = el("button", "sup", "🗑"); s.type = "button"; s.title = "Retirer";
+      s.onclick = () => { const x = lire(); x.splice(i, 1); ecrire(x); dessiner(); };
+      r.append(t, q, s); liste.appendChild(r);
+    });
+    document.getElementById("panierN").textContent = n;
+    document.getElementById("panierMontant").textContent = eur(total);
+    document.getElementById("panierVide").style.display = l.length ? "none" : "block";
+    document.getElementById("panierPied").style.display = l.length ? "block" : "none";
+    const lignes = l.map(a => "- " + a.qte + " x " + a.nom + " (" + eur(a.prix) + ")").join("\n");
+    const corps = "Bonjour,\n\nJe souhaite commander :\n\n" + lignes + "\n\nTotal articles : " + eur(total) + " (hors livraison)\n\nMon nom et mon adresse de livraison :\n";
+    document.getElementById("panierCommande").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Commande NOVARIS") + "&body=" + encodeURIComponent(corps);
+  }
+  function ajouter(p, bouton){
+    const x = lire(), a = x.find(z => z.nom === p.nom);
+    if (a) a.qte++; else x.push({ nom: p.nom, prix: p.prix, qte: 1 });
+    ecrire(x); dessiner();
+    bouton.textContent = "✓ Ajouté"; bouton.classList.add("ajoute");
+    setTimeout(() => { bouton.textContent = "Ajouter au panier"; bouton.classList.remove("ajoute"); }, 1200);
+  }
+  document.querySelectorAll(".produit").forEach(c => {
+    const p = c._produit;
+    if (p.vendu || p.prix == null) return;
+    const b = el("button", "bouton panier", "Ajouter au panier"); b.type = "button";
+    b.onclick = () => ajouter(p, b);
+    c.querySelector(".infos").appendChild(b);
+  });
+  document.getElementById("panierBtn").onclick = () => fond.classList.add("ouvert");
+  document.getElementById("panierFermer").onclick = () => fond.classList.remove("ouvert");
+  fond.addEventListener("click", e => { if (e.target === fond) fond.classList.remove("ouvert"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fond.classList.remove("ouvert"); });
+  document.getElementById("panierVider").onclick = () => { ecrire([]); dessiner(); };
+  document.getElementById("panierPayer").onclick = async function(){
+    const b = this, l = lire(); if (!l.length) return;
+    b.disabled = true; b.textContent = "Redirection vers le paiement…";
+    try {
+      const r = await fetch("/.netlify/functions/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: l.map(a => ({ nom: a.nom, qte: a.qte })) }) });
+      const j = await r.json();
+      if (!r.ok || !j.url) throw new Error(j.erreur || "Erreur");
+      location.href = j.url;
+    } catch (e) {
+      alert("Le paiement n'a pas pu démarrer : " + e.message + "\nTu peux utiliser « Ou commander par e-mail ».");
+      b.disabled = false; b.textContent = "Payer par carte";
+    }
+  };
+  if (/paiement=ok/.test(location.search)) {
+    ecrire([]);
+    try { history.replaceState(null, "", location.pathname); } catch(e){}
+    setTimeout(() => alert("Merci pour votre commande ! Vous recevrez la confirmation par e-mail."), 300);
+  }
+  dessiner();
+})();
+</script>
+<style>#contactFlot{position:fixed;left:1rem;bottom:1rem;z-index:50;background:#141414;color:#d9b266;border:1px solid #a98a4c;font-family:Georgia,serif;font-size:1rem;padding:.6rem .9rem;text-decoration:none}#contactFlot:hover{background:#d9b266;color:#0a0a0a}</style>
+<a id="contactFlot" href="mailto:novarys.ecvr@gmail.com?subject=Question%20NOVARIS">✉ Une question ?</a>
+</body>
+</html>
