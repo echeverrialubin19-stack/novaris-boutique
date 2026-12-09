@@ -83,3 +83,4 @@ exports.handler = async (event) => {
     return rep(502, "Erreur pendant le traitement."); // Stripe reessaiera tout seul
   }
 };
+// v2
