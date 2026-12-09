@@ -122,7 +122,7 @@ const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
 
   <section class="infos-achat" aria-label="Informations d'achat">
     <div><h3>Paiement sécurisé</h3><p>Le paiement se fait sur une page Stripe : tes données bancaires ne passent jamais par ce site.</p></div>
-    <div><h3>Livraison</h3><p>Ton adresse est demandée au paiement. Je t'envoie un message dès que le colis part.</p></div>
+    <div><h3>Livraison</h3><p>Livraison standard suivie : <strong>4 à 8 jours ouvrés</strong> après ta commande, 3,90 €. Ton adresse est demandée au paiement et je t'envoie le suivi dès que le colis part.</p></div>
     <div><h3>Une question&nbsp;?</h3><p>Écris-moi à <a href="mailto:novarys.ecvr@gmail.com">novarys.ecvr@gmail.com</a> avant d'acheter.</p></div>
   </section>
 </main>
@@ -148,7 +148,7 @@ const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
     <button class="bouton" id="panierPayer" type="button">Payer par carte</button>
     <a class="bouton contact" id="panierCommande" href="#">Ou commander par e-mail</a>
     <button class="vider" id="panierVider" type="button">Vider le panier</button>
-    <p id="panierNote">Le panier est conservé sur cet appareil et reste le même d'une page de la boutique à l'autre. La livraison (DPD ou Colissimo 3,90 €, Chronopost 7,90 €) se choisit sur la page de paiement.</p>
+    <p id="panierNote">Le panier est conservé sur cet appareil et reste le même d'une page de la boutique à l'autre. La livraison standard suivie coûte 3,90 € et arrive en 4 à 8 jours ouvrés.</p>
   </div>
 </div></div>
 <script src="nouveautes.js"></script>
