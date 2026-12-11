@@ -225,7 +225,7 @@ def page_fiche(p, ref, desc, themes, voisins):
 <ul class="points"><li>Paiement sécurisé par carte (Stripe)</li><li>Livraison suivie en 4 à 8 jours ouvrés</li><li>Boutique indépendante, un doute ? <a href="mailto:novarys.ecvr@gmail.com?subject=Question%%20%(r)s">Écris-nous</a></li></ul>
 </div></main>
 <h2>Dans le même rayon</h2><div class="autres">%(au)s</div>
-<footer><div>NOVARYS, Lubin Echeverria — Boutique indépendante, non affiliée au groupe LEGO. LEGO® est une marque du groupe LEGO.</div>
+<footer><div>NOVARYS — Boutique indépendante, non affiliée au groupe LEGO. LEGO® est une marque du groupe LEGO.</div>
 <nav><a href="/index.html">Accueil</a><a href="/mentions-legales.html">Mentions légales</a><a href="/cgv.html">CGV</a><a href="/livraison-retours.html">Livraison et retours</a></nav></footer>
 </div></div>
 <script>window.__PRODUIT=%(pj)s;</script><script>%(js)s</script>
