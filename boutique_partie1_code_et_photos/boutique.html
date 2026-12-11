@@ -597,7 +597,7 @@ THEMES.forEach(t => {
   if (/paiement=ok/.test(location.search)) {
     ecrire([]);
     try { history.replaceState(null, "", location.pathname); } catch(e){}
-    setTimeout(() => alert("Merci pour votre commande ! Vous recevrez la confirmation par e-mail."), 300);
+    location.replace("/merci.html");
   }
   dessiner();
 })();
