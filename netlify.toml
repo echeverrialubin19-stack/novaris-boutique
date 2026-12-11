@@ -1,6 +1,6 @@
 [build]
   publish = "."
-   command = "python3 photos_v3.py || true"
+   command = "python3 photos_v5.py || true"
 
 [functions]
   directory = "boutique_partie1_code_et_photos/netlify/functions"
