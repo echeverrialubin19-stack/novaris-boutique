@@ -1,6 +1,11 @@
 [build]
   publish = "."
-   command = "python3 photos_v7.py || true"
+   command = "python3 photos_v8.py || true"
+
+[[headers]]
+  for = "/photos/sets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
 
 [functions]
   directory = "boutique_partie1_code_et_photos/netlify/functions"

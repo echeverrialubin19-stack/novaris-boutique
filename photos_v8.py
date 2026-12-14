@@ -1,0 +1,106 @@
+# photos_v8.py = photos_v7.py (inchange) + galerie de photos HD sur les fiches produits.
+# Les photos sont telechargees a part par GitHub Actions (scripts/lego_photos.py) dans photos/sets/<ref>/.
+# Une fiche sans photos HD reste exactement comme avant. En cas de probleme, rien n'est modifie.
+import os, re, json, html, subprocess, sys
+MANIFEST = "photos/sets/manifest.json"
+MARQUE = "galerie-novarys"
+CSS = """<style id="galerie-novarys-css">
+.galerie{display:flex;flex-direction:column;gap:.6rem}
+.galerie .grande{aspect-ratio:1/1;background:#fff;position:relative;border:1px solid #2a2418;overflow:hidden;cursor:zoom-in;touch-action:pan-y}
+.galerie .grande img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.galerie .nb{position:absolute;right:.5rem;bottom:.5rem;background:rgba(10,10,10,.75);color:#efe6d2;font-size:.85rem;padding:.1rem .5rem;border-radius:999px;pointer-events:none}
+.galerie .fl{position:absolute;top:50%;transform:translateY(-50%);background:rgba(10,10,10,.55);color:#efe6d2;border:0;width:2.4rem;height:2.4rem;border-radius:50%;font-size:1.4rem;cursor:pointer;z-index:2}
+.galerie .fl.g{left:.4rem}.galerie .fl.d{right:.4rem}
+.galerie .minis{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none}.galerie .minis::-webkit-scrollbar{display:none}
+.galerie .minis button{flex:none;width:68px;height:68px;padding:0;background:#fff;border:2px solid transparent;cursor:pointer}
+.galerie .minis button[aria-current=true]{border-color:var(--or)}
+.galerie .minis img{width:100%;height:100%;object-fit:contain;display:block}
+#visionneuse{position:fixed;inset:0;z-index:2147483001;background:#fff;display:none;touch-action:none}
+#visionneuse.ouverte{display:block}
+#visionneuse img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;transform-origin:center;transition:transform .15s}
+#visionneuse button{position:absolute;background:rgba(10,10,10,.7);color:#fff;border:0;width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:2}
+#visionneuse .x{top:.8rem;right:.8rem}#visionneuse .g{left:.8rem;top:50%}#visionneuse .d{right:.8rem;top:50%}
+#visionneuse .nb{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);background:rgba(10,10,10,.7);color:#fff;padding:.2rem .8rem;border-radius:999px;font:1rem Georgia,serif}
+</style>"""
+JS = r"""<script id="galerie-novarys">(function(){
+var G=window.__GALERIE||[];if(G.length<1)return;var i=0;
+var gr=document.querySelector(".galerie .grande img"),nb=document.querySelector(".galerie .nb"),bt=document.querySelectorAll(".galerie .minis button");
+function voir(k){i=(k+G.length)%G.length;gr.src=G[i].src;gr.width=G[i].w;gr.height=G[i].h;if(nb)nb.textContent=(i+1)+" / "+G.length;
+bt.forEach(function(b,j){b.setAttribute("aria-current",j===i?"true":"false");});if(v&&v.classList.contains("ouverte"))vvoir();}
+bt.forEach(function(b,j){b.onclick=function(){voir(j);};});
+var fg=document.querySelector(".galerie .fl.g"),fd=document.querySelector(".galerie .fl.d");
+if(fg)fg.onclick=function(e){e.stopPropagation();voir(i-1);};if(fd)fd.onclick=function(e){e.stopPropagation();voir(i+1);};
+function glisser(el,fn){var x0=null,y0=null;el.addEventListener("touchstart",function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}},{passive:true});
+el.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))fn(dx<0?1:-1);},{passive:true});}
+var cadre=document.querySelector(".galerie .grande");glisser(cadre,function(s){voir(i+s);});
+var v=document.createElement("div");v.id="visionneuse";v.setAttribute("role","dialog");v.setAttribute("aria-label","Photos en grand");
+v.innerHTML='<img alt=""><button class="x" aria-label="Fermer">×</button><button class="g" aria-label="Photo precedente">‹</button><button class="d" aria-label="Photo suivante">›</button><div class="nb"></div>';
+document.body.appendChild(v);var vi=v.querySelector("img"),zoom=false;
+function vvoir(){vi.src=G[i].src;vi.alt=G[i].alt;v.querySelector(".nb").textContent=(i+1)+" / "+G.length;zoom=false;vi.style.transform="";}
+function ouvrir(){v.classList.add("ouverte");vvoir();document.documentElement.style.overflow="hidden";}
+function fermer(){v.classList.remove("ouverte");document.documentElement.style.overflow="";}
+cadre.addEventListener("click",ouvrir);
+v.querySelector(".x").onclick=fermer;v.querySelector(".g").onclick=function(){voir(i-1);};v.querySelector(".d").onclick=function(){voir(i+1);};
+vi.addEventListener("click",function(e){zoom=!zoom;if(zoom){var r=vi.getBoundingClientRect();vi.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";vi.style.transform="scale(2.5)";}else vi.style.transform="";});
+glisser(v,function(s){if(!zoom)voir(i+s);});
+document.addEventListener("keydown",function(e){if(!v.classList.contains("ouverte"))return;if(e.key==="Escape")fermer();if(e.key==="ArrowLeft")voir(i-1);if(e.key==="ArrowRight")voir(i+1);});
+G.forEach(function(g,k){if(k){var im=new Image();im.src=g.src;}});
+})();</script>"""
+
+def galerie(ref, nom, images):
+    e = html.escape
+    alts = ["%s, photo %d sur %d" % (nom, k + 1, len(images)) for k in range(len(images))]
+    a = images[0]
+    fl = ('<button class="fl g" type="button" aria-label="Photo precedente">&#8249;</button>'
+          '<button class="fl d" type="button" aria-label="Photo suivante">&#8250;</button>') if len(images) > 1 else ""
+    minis = "".join('<button type="button" aria-current="%s" aria-label="Voir la photo %d"><img loading="lazy" src="%s" alt="" width="68" height="68"></button>'
+                    % ("true" if k == 0 else "false", k + 1, im["mini"]) for k, im in enumerate(images)) if len(images) > 1 else ""
+    donnees = json.dumps([{"src": im["src"], "w": im["w"], "h": im["h"], "alt": alts[k]} for k, im in enumerate(images)], ensure_ascii=False).replace("</", "<\\/")
+    return ('<div class="galerie"><div class="grande"><img src="%s" alt="%s" width="%d" height="%d" fetchpriority="high">%s<span class="nb">1 / %d</span></div>'
+            '<div class="minis">%s</div></div><script>window.__GALERIE=%s;</script>'
+            % (a["src"], e(alts[0], quote=True), a["w"], a["h"], fl, len(images), minis, donnees))
+
+def ajouter_galeries():
+    try:
+        m = json.load(open(MANIFEST, encoding="utf-8"))
+    except Exception:
+        print("galerie : pas de photos HD pour l'instant"); return
+    faits = 0
+    for ref, info in m.items():
+        imgs = info.get("images") or []
+        chemin = "lego/%s/index.html" % ref
+        if info.get("etat") != "ok" or not imgs or not os.path.exists(chemin):
+            continue
+        if not all(os.path.exists(im["src"].lstrip("/")) for im in imgs):
+            continue
+        try:
+            s = open(chemin, encoding="utf-8").read()
+            if MARQUE in s:
+                continue
+            bloc = re.search(r'<div class="photo"><img src="/photos/lego%s\.jpg" alt="([^"]*)"></div>' % ref, s)
+            if not bloc:
+                print("galerie", ref, ": fiche differente de celle attendue, rien modifie"); continue
+            nom = html.unescape(bloc.group(1))
+            s = s.replace(bloc.group(0), galerie(ref, nom, imgs), 1)
+            base = "https://novarys-boutique.fr"
+            s = s.replace('<meta property="og:image" content="%s/photos/lego%s.jpg">' % (base, ref),
+                          '<meta property="og:image" content="%s%s">' % (base, imgs[0]["src"]), 1)
+            s = s.replace('"image": "%s/photos/lego%s.jpg"' % (base, ref),
+                          '"image": %s' % json.dumps([base + im["src"] for im in imgs]), 1)
+            if "</head>" not in s or "</body>" not in s:
+                print("galerie", ref, ": fiche incomplete, rien modifie"); continue
+            s = s.replace("</head>", CSS + "</head>", 1)
+            k = s.rfind("</body>")
+            s = s[:k] + JS + "\n" + s[k:]
+            open(chemin, "w", encoding="utf-8").write(s)
+            faits += 1
+        except Exception as ex:
+            print("galerie", ref, ": erreur ignoree", ex)
+    print("galerie : %d fiches avec photos HD" % faits)
+
+if __name__ == "__main__":
+    try:
+        subprocess.run([sys.executable, "photos_v7.py"], check=False)
+    except Exception as ex:
+        print("v7 erreur ignoree", ex)
+    ajouter_galeries()

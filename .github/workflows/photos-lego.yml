@@ -1,0 +1,30 @@
+name: Photos LEGO HD
+# Se lance quand la liste scripts/lego-sets.txt change, ou a la main (onglet Actions).
+on:
+  push:
+    paths: ["scripts/lego-sets.txt", "scripts/lego_photos.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photos-lego-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pillow
+      - run: python3 scripts/lego_photos.py scripts/lego-sets.txt
+        env: { LIMITE_MINUTES: "300" }
+      - name: Enregistrer les photos
+        run: |
+          git config user.name "photos-lego-bot"
+          git config user.email "photos-lego-bot@users.noreply.github.com"
+          git add photos/sets
+          if git diff --cached --quiet; then echo "rien de nouveau"; exit 0; fi
+          git commit -m "Photos LEGO HD ($(date +%F))"
+          git push
