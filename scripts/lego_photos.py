@@ -9,7 +9,7 @@ from PIL import Image
 
 MANIFEST = "photos/sets/manifest.json"
 URLS = "scripts/lego-urls.json"  # adresses des photos deja connues : pas besoin de la page produit
-PAUSE_PAGE, PAUSE_IMG = 9, 1.5
+PAUSE_PAGE, PAUSE_IMG = 9, 0.2  # les images viennent du CDN LEGO, qui ne bloque pas
 BASE = "https://www.lego.com/cdn/cs/set/assets/"
 S = requests.Session()
 S.headers.update({
@@ -76,9 +76,9 @@ def convertir(data, dest, dest_mini):
     else:
         im = im.convert("RGB")
     grand = im.copy(); grand.thumbnail((1600, 1600), Image.LANCZOS)
-    grand.save(dest, "WEBP", quality=82, method=6)
+    grand.save(dest, "WEBP", quality=82, method=4)
     mini = im.copy(); mini.thumbnail((360, 360), Image.LANCZOS)
-    mini.save(dest_mini, "WEBP", quality=78, method=6)
+    mini.save(dest_mini, "WEBP", quality=78, method=4)
     return grand.size
 
 def traiter(ref, m, connues):
@@ -114,14 +114,28 @@ def main():
     except Exception:
         connues = {}
     limite = float(os.environ.get("LIMITE_MINUTES", "300")) * 60
-    for ref in refs:
-        if m.get(ref, {}).get("etat") == "ok":
-            continue
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    verrou = threading.Lock()
+    a_faire = [r for r in refs if m.get(r, {}).get("etat") != "ok"]
+    # 1) sets dont on connait deja les adresses des images : 4 en parallele (CDN)
+    def un(ref):
+        if time.time() - debut > limite:
+            return
+        try:
+            traiter(ref, m, connues)
+        except Exception as e:
+            print(ref, "-> erreur", e, flush=True)
+        with verrou:
+            sauver(dict(m))
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(un, [r for r in a_faire if r in connues]))
+    # 2) les autres : page lego.com une par une, avec pause
+    for ref in [r for r in a_faire if r not in connues]:
         if time.time() - debut > limite:
             print("temps limite atteint, la suite au prochain lancement"); break
         traiter(ref, m, connues); sauver(m)
-        if ref not in connues:
-            time.sleep(PAUSE_PAGE)
+        time.sleep(PAUSE_PAGE)
     sauver(m)
     ok = sum(1 for r in refs if m.get(r, {}).get("etat") == "ok")
     print("termine : %d/%d sets avec photos en %d min" % (ok, len(refs), (time.time() - debut) / 60))
