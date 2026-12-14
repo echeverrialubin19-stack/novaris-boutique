@@ -49,6 +49,12 @@ footer{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--or-doux);
       <li>Le numéro de suivi vous est envoyé par e-mail dès l'expédition.</li>
     </ul>
   </div>
+  <div class="encart" id="avisGoogle" hidden>
+    <h2>Votre avis compte</h2>
+    <p>Acceptez-vous que Google vous envoie, après la livraison, une courte enquête sur votre commande ? Vos réponses aident d'autres clients à choisir NOVARYS.</p>
+    <button type="button" class="bouton" id="avisOui" style="cursor:pointer;font:inherit;border:0">Oui, je veux bien</button>
+    <p class="petit" style="margin-top:.6rem">Si vous acceptez, votre adresse e-mail, votre numéro de commande, votre pays et la date de livraison prévue sont transmis à Google pour cette enquête uniquement. Sinon, rien n'est envoyé.</p>
+  </div>
   <a class="bouton" href="/boutique.html">Retour à la boutique</a>
   <p class="petit">Une question sur votre commande ? Écrivez-nous à <a href="mailto:novarys.ecvr@gmail.com?subject=Ma%20commande%20NOVARYS">novarys.ecvr@gmail.com</a>. Pensez à regarder vos courriers indésirables si vous ne voyez pas notre e-mail.</p>
   <footer>
@@ -58,5 +64,33 @@ footer{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--or-doux);
   </footer>
 </div>
 </main>
+<script id="commande-novarys">
+(function(){
+  var id=(location.search.match(/[?&]commande=(cs_[A-Za-z0-9_]+)/)||[])[1];
+  if(!id)return;
+  try{history.replaceState(null,"",location.pathname);}catch(e){}
+  var MARCHAND=5933510736;
+  function livraisonEstimee(){var d=new Date(),n=0;while(n<8){d.setDate(d.getDate()+1);var j=d.getDay();if(j!==0&&j!==6)n++;}
+    return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+  fetch("/.netlify/functions/commande?commande="+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null;}).then(function(c){
+    if(!c)return;
+    var deja=false;try{deja=sessionStorage.getItem("novarys_cmd_"+c.commande)==="1";sessionStorage.setItem("novarys_cmd_"+c.commande,"1");}catch(e){}
+    if(!deja){
+      window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}
+      gtag("event","purchase",{transaction_id:c.commande,value:c.total,currency:"EUR",shipping:c.livraison,
+        items:c.articles.map(function(a){return {id:a.ref,item_id:a.ref,item_name:a.nom,quantity:a.qte,price:a.prix};})});
+    }
+    if(!c.email)return;
+    var bloc=document.getElementById("avisGoogle"),oui=document.getElementById("avisOui");
+    bloc.hidden=false;
+    oui.onclick=function(){
+      oui.disabled=true;oui.textContent="Merci !";
+      window.renderOptIn=function(){window.gapi.load("surveyoptin",function(){window.gapi.surveyoptin.render({
+        merchant_id:MARCHAND,order_id:c.commande,email:c.email,delivery_country:c.pays,estimated_delivery_date:livraisonEstimee(),opt_in_style:"CENTER_DIALOG"});});};
+      var s=document.createElement("script");s.src="https://apis.google.com/js/platform.js?onload=renderOptIn";s.async=true;s.defer=true;document.head.appendChild(s);
+    };
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

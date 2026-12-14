@@ -596,8 +596,9 @@ THEMES.forEach(t => {
   };
   if (/paiement=ok/.test(location.search)) {
     ecrire([]);
+    var cmd = (location.search.match(/[?&]commande=(cs_[A-Za-z0-9_]+)/) || [])[1];
     try { history.replaceState(null, "", location.pathname); } catch(e){}
-    location.replace("/merci.html");
+    location.replace("/merci.html" + (cmd ? "?commande=" + cmd : ""));
   }
   dessiner();
 })();

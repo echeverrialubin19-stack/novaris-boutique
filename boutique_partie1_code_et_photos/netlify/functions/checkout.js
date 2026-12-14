@@ -211,7 +211,7 @@ exports.handler = async (event) => {
 
   const origine = (event.headers.origin || event.headers.Origin || ("https://" + (event.headers.host || ""))).replace(/\/$/, "");
   d.append("mode", "payment");
-  d.append("success_url", origine + "/boutique.html?paiement=ok");
+  d.append("success_url", origine + "/boutique.html?paiement=ok&commande={CHECKOUT_SESSION_ID}");
   d.append("cancel_url", origine + "/boutique.html");
   d.append("billing_address_collection", "required");
   d.append("phone_number_collection[enabled]", "true");

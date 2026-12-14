@@ -287,6 +287,40 @@ def accueil():
     open("index.html", "w", encoding="utf-8").write(s)
     print("accueil : %d sets, %d coups de coeur, %d rayons, %d visuels" % (len(dispo), len(sel), len(top), len(vis)))
 
+TAG_MERCHANT = "GTM-MDKVTGFJ"
+def suivi_merchant():
+    """Ajoute la balise Google Merchant Center (suivi des achats) au chargement deja soumis a l'accord cookies,
+    adapte le texte du bandeau, et complete les mentions legales (suivi Shopping + Google Avis clients)."""
+    ancien = 'var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+TAG;(document.head||document.documentElement).appendChild(s);}'
+    neuf = ancien[:-1] + 'var s2=document.createElement("script");s2.async=true;s2.src="https://www.googletagmanager.com/gtm.js?id=%s";(document.head||document.documentElement).appendChild(s2);}' % TAG_MERCHANT
+    b_ancien = "utilise un cookie de mesure de Google Ads pour savoir quelles publicités mènent à une commande"
+    b_neuf = "utilise des cookies de mesure Google (Google Ads et Google Shopping) pour savoir quelles annonces et quels résultats Google mènent à une commande"
+    m_fin = '<a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>.</p>'
+    m_ajout = ('<p id="merchant-novarys">La même autorisation couvre la balise de mesure de Google Merchant Center, qui indique à Google quels produits vus sur Google Shopping ont été achetés (montant et références de la commande). '
+               'Après une commande, la page de confirmation vous propose de recevoir l\'enquête Google Avis clients : uniquement si vous cliquez sur « Oui, je veux bien », '
+               'votre adresse e-mail, votre numéro de commande, votre pays et la date de livraison estimée sont transmis à Google pour vous envoyer cette enquête.</p>')
+    n = m = 0
+    for racine, dossiers, fichiers in os.walk("."):
+        if "/.git" in racine or "node_modules" in racine:
+            continue
+        for f in fichiers:
+            if not f.endswith(".html"):
+                continue
+            chemin = os.path.join(racine, f)
+            try:
+                t = open(chemin, encoding="utf-8").read()
+                u = t
+                if ancien in u and TAG_MERCHANT not in u:
+                    u = u.replace(ancien, neuf, 1); n += 1
+                u = u.replace(b_ancien, b_neuf)
+                if f == "mentions-legales.html" and m_fin in u and "merchant-novarys" not in u:
+                    u = u.replace(m_fin, m_fin + "\n" + m_ajout, 1); m += 1
+                if u != t:
+                    open(chemin, "w", encoding="utf-8").write(u)
+            except Exception as ex:
+                print("suivi merchant", chemin, ": erreur ignoree", ex)
+    print("suivi merchant : balise ajoutee sur %d pages, mentions %d" % (n, m))
+
 if __name__ == "__main__":
     try:
         subprocess.run([sys.executable, "photos_v7.py"], check=False)
@@ -294,7 +328,7 @@ if __name__ == "__main__":
         print("v7 erreur ignoree", ex)
     ajouter_galeries()
     descriptions_detaillees()
-    for etape in (donnees_google, flux_google, accueil):
+    for etape in (donnees_google, flux_google, accueil, suivi_merchant):
         try:
             etape()
         except Exception as ex:
