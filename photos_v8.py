@@ -1,4 +1,4 @@
-# photos_v8.py = photos_v7.py (inchange) + galerie de photos HD sur les fiches produits.
+# photos_v8.py = photos_v7.py (inchange) + galerie de photos HD + descriptions detaillees sur les fiches produits.
 # Les photos sont telechargees a part par GitHub Actions (scripts/lego_photos.py) dans photos/sets/<ref>/.
 # Une fiche sans photos HD reste exactement comme avant. En cas de probleme, rien n'est modifie.
 import os, re, json, html, subprocess, sys
@@ -99,9 +99,55 @@ def ajouter_galeries():
             print("galerie", ref, ": erreur ignoree", ex)
     print("galerie : %d fiches avec photos HD" % faits)
 
+DESC = "data/descriptions.json"
+DESC_CSS = '<style id="desc-novarys-css">.desc p{margin:0 0 .8rem}.desc .boite{color:var(--or);font-size:1.05rem}.desc .neuf{color:var(--gris);font-size:1rem}</style>'
+
+def descriptions_detaillees():
+    """Remplace la description courte de chaque fiche par la description detaillee (data/descriptions.json)."""
+    try:
+        d = json.load(open(DESC, encoding="utf-8"))
+    except Exception:
+        print("descriptions : fichier absent, rien modifie"); return
+    faits = 0
+    for ref, texte in d.items():
+        chemin = "lego/%s/index.html" % ref
+        if not os.path.exists(chemin):
+            continue
+        try:
+            s = open(chemin, encoding="utf-8").read()
+            if "desc-novarys-css" in s:
+                continue
+            m = re.search(r'<p class="desc">.*?</p>', s, re.S)
+            if not m:
+                print("descriptions", ref, ": fiche differente, rien modifie"); continue
+            paras = [p.strip() for p in texte.split("\n\n") if p.strip()]
+            def para(p):
+                c = ' class="boite"' if p.startswith("Dans la boîte") else (' class="neuf"' if p.startswith("Set LEGO") else "")
+                return "<p%s>%s</p>" % (c, html.escape(p))
+            s = s.replace(m.group(0), '<div class="desc">%s</div>' % "".join(para(p) for p in paras), 1)
+            meta = html.escape((paras[0] + " Neuf et scellé, livraison suivie en 4 à 8 jours ouvrés. Boutique indépendante NOVARYS.")[:300], quote=True)
+            s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + meta + x.group(2), s, count=1)
+            s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda x: x.group(1) + meta + x.group(2), s, count=1)
+            ld = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, re.S)
+            if ld:
+                try:
+                    o = json.loads(ld.group(2))
+                    if o.get("@type") == "Product":
+                        o["description"] = " ".join(paras)
+                        s = s[:ld.start(2)] + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + s[ld.end(2):]
+                except Exception:
+                    pass
+            s = s.replace("</head>", DESC_CSS + "</head>", 1)
+            open(chemin, "w", encoding="utf-8").write(s)
+            faits += 1
+        except Exception as ex:
+            print("descriptions", ref, ": erreur ignoree", ex)
+    print("descriptions : %d fiches mises a jour" % faits)
+
 if __name__ == "__main__":
     try:
         subprocess.run([sys.executable, "photos_v7.py"], check=False)
     except Exception as ex:
         print("v7 erreur ignoree", ex)
     ajouter_galeries()
+    descriptions_detaillees()

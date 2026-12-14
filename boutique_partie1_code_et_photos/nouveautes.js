@@ -185,7 +185,7 @@ const NOUVEAUTES = {
     {"theme": "starwars", "nom": "LEGO Star Wars 75455 : Boba Fett", "prix": 140.99, "image": "photos/lego75455.jpg"},
     {"theme": "starwars", "nom": "LEGO Star Wars 75458 : Le casque de pilote d'AT-RT des Vestiges de l'Empire", "prix": 68.99, "image": "photos/lego75458.jpg"},
     {"theme": "starwars", "nom": "LEGO Star Wars 75461 : Minifigurine de Dark Vador grand format", "prix": 94.99, "image": "photos/lego75461.jpg"},
-    {"theme": "starwars", "nom": "LEGO Star Wars 75640 : Le restaurant flottant Baratie", "prix": 248.99, "image": "photos/lego75640.jpg"},
+    {"theme": "onepiece", "nom": "LEGO One Piece 75640 : Le restaurant flottant Baratie", "prix": 248.99, "image": "photos/lego75640.jpg"},
     {"theme": "marvel", "nom": "LEGO Marvel 76344 : Iron Man Mark 3 Édition Collector", "prix": 125.99, "image": "photos/lego76344.jpg"},
     {"theme": "marvel", "nom": "LEGO Marvel 76345 : Buste du Docteur Doom", "prix": 44.99, "image": "photos/lego76345.jpg"},
     {"theme": "harrypotter", "nom": "LEGO Harry Potter 76444 : Les boutiques magiques du Chemin de Traverse", "prix": 166.99, "image": "photos/lego76444.jpg"},
