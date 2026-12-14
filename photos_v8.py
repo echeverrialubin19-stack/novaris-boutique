@@ -5,7 +5,8 @@ import os, re, json, html, subprocess, sys
 MANIFEST = "photos/sets/manifest.json"
 MARQUE = "galerie-novarys"
 CSS = """<style id="galerie-novarys-css">
-.galerie{display:flex;flex-direction:column;gap:.6rem}
+.fiche>*{min-width:0}
+.galerie{display:flex;flex-direction:column;gap:.6rem;min-width:0;max-width:100%}
 .galerie .grande{aspect-ratio:1/1;background:#fff;position:relative;border:1px solid #2a2418;overflow:hidden;cursor:zoom-in;touch-action:pan-y}
 .galerie .grande img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
 .galerie .nb{position:absolute;right:.5rem;bottom:.5rem;background:rgba(10,10,10,.75);color:#efe6d2;font-size:.85rem;padding:.1rem .5rem;border-radius:999px;pointer-events:none}
