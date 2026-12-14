@@ -144,6 +144,81 @@ def descriptions_detaillees():
             print("descriptions", ref, ": erreur ignoree", ex)
     print("descriptions : %d fiches mises a jour" % faits)
 
+SITE = "https://novarys-boutique.fr"
+LIVRAISON_SEUIL, LIVRAISON_PRIX = 60.0, 3.90
+
+def _jsonld(s):
+    m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, re.S)
+    return m, (json.loads(m.group(2)) if m else None)
+
+def donnees_google():
+    """Ajoute livraison + retours aux donnees produit (JSON-LD) de chaque fiche : Google les lit pour les fiches gratuites."""
+    faits = 0
+    for chemin in sorted(__import__("glob").glob("lego/*/index.html")):
+        try:
+            s = open(chemin, encoding="utf-8").read()
+            m, d = _jsonld(s)
+            if not d or "offers" not in d:
+                continue
+            o = d["offers"]
+            prix = float(o["price"])
+            o["shippingDetails"] = {"@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": "0.00" if prix >= LIVRAISON_SEUIL else "%.2f" % LIVRAISON_PRIX, "currency": "EUR"},
+                "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"},
+                "deliveryTime": {"@type": "ShippingDeliveryTime",
+                    "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+                    "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY"}}}
+            o["hasMerchantReturnPolicy"] = {"@type": "MerchantReturnPolicy", "applicableCountry": "FR",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14,
+                "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"}
+            d["mpn"] = d.get("sku")
+            neuf = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+            s = s[:m.start(2)] + neuf + s[m.end(2):]
+            open(chemin, "w", encoding="utf-8").write(s)
+            faits += 1
+        except Exception as ex:
+            print("donnees google", chemin, ": erreur ignoree", ex)
+    print("donnees google : %d fiches" % faits)
+
+def flux_google():
+    """Cree /google-shopping.xml : le flux produits lu par Google Merchant Center (fiches gratuites)."""
+    e = lambda x: html.escape(str(x), quote=False)
+    items, sautes = [], 0
+    for chemin in sorted(__import__("glob").glob("lego/*/index.html")):
+        try:
+            s = open(chemin, encoding="utf-8").read()
+            m, d = _jsonld(s)
+            ref = d["sku"]; o = d["offers"]; prix = float(o["price"])
+            imgs = d["image"] if isinstance(d["image"], list) else [d["image"]]
+            loc = [u for u in imgs if os.path.exists(u.replace(SITE + "/", ""))]
+            if not loc:
+                sautes += 1; continue
+            dispo = "in_stock" if o.get("availability", "").endswith("InStock") else "out_of_stock"
+            port = "0.00" if prix >= LIVRAISON_SEUIL else "%.2f" % LIVRAISON_PRIX
+            fil = re.search(r'<div class="fil">(.*?)</div>', s, re.S)
+            rayon = html.unescape(re.findall(r">([^<]+)</a>", fil.group(1))[-1]) if fil and re.findall(r">([^<]+)</a>", fil.group(1)) else ""
+            it = ["<item>", "<g:id>%s</g:id>" % e(ref), "<g:title>%s</g:title>" % e(d["name"][:150]),
+                  "<g:description>%s</g:description>" % e(d.get("description", "")[:5000]),
+                  "<g:link>%s</g:link>" % e(o["url"]), "<g:image_link>%s</g:image_link>" % e(loc[0])]
+            it += ["<g:additional_image_link>%s</g:additional_image_link>" % e(u) for u in loc[1:11]]
+            it += ["<g:availability>%s</g:availability>" % dispo, "<g:price>%.2f EUR</g:price>" % prix,
+                   "<g:condition>new</g:condition>", "<g:brand>LEGO</g:brand>", "<g:mpn>%s</g:mpn>" % e(ref),
+                   "<g:google_product_category>Toys &amp; Games &gt; Toys &gt; Building Toys &gt; Construction Set Toys</g:google_product_category>"]
+            if rayon:
+                it.append("<g:product_type>%s</g:product_type>" % e("LEGO > " + rayon))
+            it.append("<g:shipping><g:country>FR</g:country><g:service>Livraison suivie</g:service><g:price>%s EUR</g:price>"
+                      "<g:min_handling_time>1</g:min_handling_time><g:max_handling_time>3</g:max_handling_time>"
+                      "<g:min_transit_time>3</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>" % port)
+            it.append("</item>")
+            items.append("".join(it))
+        except Exception as ex:
+            print("flux google", chemin, ": erreur ignoree", ex); sautes += 1
+    x = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>'
+         "<title>NOVARYS - sets LEGO neufs</title><link>%s/</link><description>Sets LEGO neufs et scelles</description>\n%s\n</channel></rss>\n"
+         % (SITE, "\n".join(items)))
+    open("google-shopping.xml", "w", encoding="utf-8").write(x)
+    print("flux google : %d articles (%d sans photo, ignores)" % (len(items), sautes))
+
 if __name__ == "__main__":
     try:
         subprocess.run([sys.executable, "photos_v7.py"], check=False)
@@ -151,3 +226,8 @@ if __name__ == "__main__":
         print("v7 erreur ignoree", ex)
     ajouter_galeries()
     descriptions_detaillees()
+    for etape in (donnees_google, flux_google):
+        try:
+            etape()
+        except Exception as ex:
+            print(etape.__name__, 'erreur ignoree', ex)
