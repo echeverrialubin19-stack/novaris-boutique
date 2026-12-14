@@ -8,6 +8,7 @@ import requests
 from PIL import Image
 
 MANIFEST = "photos/sets/manifest.json"
+URLS = "scripts/lego-urls.json"  # adresses des photos deja connues : pas besoin de la page produit
 PAUSE_PAGE, PAUSE_IMG = 9, 1.5
 BASE = "https://www.lego.com/cdn/cs/set/assets/"
 S = requests.Session()
@@ -80,11 +81,14 @@ def convertir(data, dest, dest_mini):
     mini.save(dest_mini, "WEBP", quality=78, method=6)
     return grand.size
 
-def traiter(ref, m):
-    html, etat = page(ref)
-    if not html:
-        m[ref] = {"etat": etat}; print(ref, "->", etat); return
-    urls = choisir(ref, html)
+def traiter(ref, m, connues):
+    if ref in connues:
+        urls = choisir(ref, " ".join('"%s"' % u for u in connues[ref]))
+    else:
+        html, etat = page(ref)
+        if not html:
+            m[ref] = {"etat": etat}; print(ref, "->", etat, flush=True); return
+        urls = choisir(ref, html)
     if not urls:
         m[ref] = {"etat": "aucune image"}; print(ref, "-> aucune image"); return
     dossier = "photos/sets/%s" % ref
@@ -98,21 +102,26 @@ def traiter(ref, m):
             w, h = convertir(r.content, "%s/%d.webp" % (dossier, i), "%s/%d-mini.webp" % (dossier, i))
             images.append({"src": "/%s/%d.webp" % (dossier, i), "mini": "/%s/%d-mini.webp" % (dossier, i), "w": w, "h": h, "source": u})
         except Exception as e:
-            print("   image ratee", u, e)
+            print("   image ratee", u, e, flush=True)
     m[ref] = {"etat": "ok" if images else "images ratees", "images": images}
-    print(ref, "->", len(images), "photos")
+    print(ref, "->", len(images), "photos", flush=True)
 
 def main():
     refs = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.strip().isdigit()]
     m = charger(); debut = time.time()
+    try:
+        connues = json.load(open(URLS, encoding="utf-8"))
+    except Exception:
+        connues = {}
     limite = float(os.environ.get("LIMITE_MINUTES", "300")) * 60
     for ref in refs:
         if m.get(ref, {}).get("etat") == "ok":
             continue
         if time.time() - debut > limite:
             print("temps limite atteint, la suite au prochain lancement"); break
-        traiter(ref, m); sauver(m)
-        time.sleep(PAUSE_PAGE)
+        traiter(ref, m, connues); sauver(m)
+        if ref not in connues:
+            time.sleep(PAUSE_PAGE)
     sauver(m)
     ok = sum(1 for r in refs if m.get(r, {}).get("etat") == "ok")
     print("termine : %d/%d sets avec photos en %d min" % (ok, len(refs), (time.time() - debut) / 60))

@@ -2,7 +2,7 @@ name: Photos LEGO HD
 # Se lance quand la liste scripts/lego-sets.txt change, ou a la main (onglet Actions).
 on:
   push:
-    paths: ["scripts/lego-sets.txt", "scripts/lego_photos.py"]
+    paths: ["scripts/lego-sets.txt", "scripts/lego_photos.py", "scripts/lego-urls.json"]
   workflow_dispatch:
 permissions:
   contents: write
