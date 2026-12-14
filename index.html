@@ -3,39 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVARYS — Toutes mes boutiques</title>
-<meta name="description" content="NOVARYS — Achat, revente, seconde vie. Ma boutique en ligne, mon Leboncoin et mon Vinted au même endroit.">
-<style>
-:root{--fond:#0d0f13;--carte:#1a1b20;--bord:#2a2c33;--or:#c9a84b;--or2:#e3c46f;--texte:#f3f3f1;--gris:#9a9ca3;
---sans:system-ui,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--fond)}
-body{font-family:var(--sans);background:var(--fond);color:var(--texte);line-height:1.6;min-height:100vh}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-main{max-width:1100px;margin:0 auto;padding:2.2rem 1.4rem 3rem;text-align:center}
-.logo{width:200px;height:200px;margin:0 auto;display:block}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,8vw,4.2rem);letter-spacing:.32em;margin:1.2rem 0 0 .32em;color:var(--or);line-height:1.1}
-.slogan{letter-spacing:.38em;font-size:.95rem;color:var(--gris);margin-top:1.6rem;text-transform:uppercase}
-.intro{max-width:38rem;margin:1.8rem auto 0;font-size:1.25rem;line-height:1.55}
-.trait{width:58px;height:2px;background:var(--or);margin:2.6rem auto 0}
-h2{font-size:.95rem;letter-spacing:.38em;color:var(--or);text-transform:uppercase;font-weight:600;margin:3rem 0 2rem}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;max-width:850px;margin:0 auto}
-.carte{background:var(--carte);border:1px solid var(--bord);border-radius:22px;padding:2.2rem 1.4rem 1.8rem;display:flex;flex-direction:column;align-items:center;transition:transform .15s,border-color .15s}
-.carte:hover,.carte:focus-visible{transform:translateY(-3px);border-color:var(--or)}
-.carte svg{width:48px;height:48px;stroke:var(--or);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.carte h3{font-size:1.65rem;font-weight:600;margin:1.1rem 0 .6rem}
-.carte p{color:var(--gris);font-size:1.05rem;line-height:1.55;flex:1}
-.carte .go{margin-top:1.5rem;color:var(--or);font-size:.9rem;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
-.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;max-width:850px;margin:0 auto;text-align:center}
-.etape{padding:0 .8rem}
-.num{width:2.6rem;height:2.6rem;border:1px solid var(--or);border-radius:50%;color:var(--or);display:flex;align-items:center;justify-content:center;font-weight:600;margin:0 auto .9rem}
-.etape h3{font-size:1.15rem;margin-bottom:.4rem}
-.etape p{color:var(--gris);font-size:1rem}
-.qr{color:var(--gris);font-size:.95rem;margin-top:2.6rem}
-footer{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--bord);color:var(--gris);font-size:.9rem;letter-spacing:.2em;text-transform:uppercase}
-footer a{display:block;margin-top:.7rem;letter-spacing:normal;text-transform:none;color:var(--or)}
-</style>
+<title>NOVARYS — Sets LEGO® neufs et scellés, livraison suivie</title>
+<meta name="description" content="Boutique NOVARYS : des centaines de sets LEGO® neufs et scellés (Star Wars, Harry Potter, Technic, Icons, Botanicals…). Paiement sécurisé, livraison suivie en 4 à 8 jours, offerte dès 60 €.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,62 +13,155 @@ footer a{display:block;margin-top:.7rem;letter-spacing:normal;text-transform:non
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="NOVARYS">
-<meta property="og:title" content="NOVARYS — Toutes mes boutiques">
-<meta property="og:description" content="NOVARYS — Achat, revente, seconde vie. Ma boutique en ligne, mon Leboncoin et mon Vinted au même endroit.">
+<meta property="og:title" content="NOVARYS — Sets LEGO® neufs et scellés">
+<meta property="og:description" content="Des centaines de sets LEGO® neufs et scellés. Paiement sécurisé, livraison suivie, offerte dès 60 €.">
 <meta property="og:url" content="https://novarys-boutique.fr/">
 <meta property="og:image" content="https://novarys-boutique.fr/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"NOVARYS","url":"https://novarys-boutique.fr/","logo":"https://novarys-boutique.fr/apple-touch-icon.png","email":"novarys.ecvr@gmail.com","description":"Sets LEGO neufs et scellés, livraison suivie en France et en Europe."}</script>
+<style>
+:root{--noir:#0a0a0a;--noir2:#141414;--noir3:#1b1914;--or:#d9b266;--or-doux:#a98a4c;--texte:#efe6d2;--gris:#8d8574;--trait:#2a2418;
+--serif:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noir);scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--noir);color:var(--texte);font-size:1.15rem;line-height:1.6;min-height:100vh}
+a{color:var(--or)}:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+img{max-width:100%}
+.cadre{max-width:1120px;margin:0 auto;padding:0 1.2rem}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--or-doux)}
+.marque{color:var(--or);letter-spacing:.45em;font-size:1.45rem;text-decoration:none}
+.haut nav{display:flex;gap:1.2rem;font-size:1.05rem}.haut nav a{text-decoration:none;white-space:nowrap}
+@media(max-width:440px){.marque{letter-spacing:.3em;font-size:1.2rem}.haut nav{gap:.9rem;font-size:1rem}.actions .bouton{flex:1 1 auto}}
+/* Accroche */
+.accroche{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:center;padding:clamp(2rem,6vw,4.2rem) 0}
+.surtitre{color:var(--or-doux);letter-spacing:.3em;text-transform:uppercase;font-size:.85rem}
+h1{font-weight:500;font-size:clamp(2.3rem,6vw,3.7rem);line-height:1.08;margin:.7rem 0 1rem}
+h1 em{color:var(--or);font-style:italic}
+.accroche p.txt{color:#cfc5b0;font-size:1.25rem;max-width:32rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.bouton{display:inline-block;text-align:center;text-decoration:none;padding:.8rem 1.6rem;background:var(--or);color:var(--noir);font-size:1.15rem;font-weight:600;border:1px solid var(--or)}
+.bouton:hover{background:transparent;color:var(--or)}
+.bouton.second{background:transparent;color:var(--or)}.bouton.second:hover{background:var(--or);color:var(--noir)}
+.visuel{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--or-doux);box-shadow:0 0 0 10px var(--noir),0 0 0 11px var(--trait)}
+.visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+.visuel .etiquette{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(10,10,10,.85));color:var(--texte);padding:2.2rem 1rem .8rem;font-size:1.05rem;text-decoration:none;display:block}
+.visuel .etiquette b{color:var(--or);font-weight:600}
+.visuel.logo{background:radial-gradient(circle at 50% 40%,#1b1710,#07080a)}
+.visuel.logo svg{position:absolute;inset:12%;width:76%;height:76%}
+@media(max-width:760px){.accroche{grid-template-columns:1fr}.visuel{max-width:420px;width:100%;margin:0 auto}}
+/* Garanties */
+.garanties{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.garanties div{padding:1.1rem 1rem;text-align:center;border-right:1px solid var(--trait)}.garanties div:last-child{border-right:0}
+.garanties b{display:block;color:var(--or);font-weight:600;font-size:1.1rem}
+.garanties span{color:var(--gris);font-size:1rem}
+@media(max-width:760px){.garanties{grid-template-columns:1fr 1fr}.garanties div:nth-child(2){border-right:0}.garanties div:nth-child(-n+2){border-bottom:1px solid var(--trait)}}
+/* Sections */
+section{padding:clamp(2.2rem,5vw,3.4rem) 0 0}
+.titre{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem;padding-bottom:.5rem;border-bottom:1px solid var(--or-doux)}
+h2{font-weight:500;font-size:clamp(1.6rem,4vw,2.1rem);color:var(--or)}
+.titre a{font-size:1.05rem;text-decoration:none}
+.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media(max-width:900px){.grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}}
+.produit{background:var(--noir2);border:1px solid var(--trait);text-decoration:none;color:var(--texte);display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.produit:hover{border-color:var(--or-doux);transform:translateY(-2px)}
+.produit .p{aspect-ratio:1/1;background:#fff;position:relative}.produit .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.produit span{display:block;padding:.6rem .7rem .2rem;font-size:1rem;line-height:1.25;flex:1}
+.produit b{display:block;padding:0 .7rem .7rem;color:var(--or);font-weight:500;font-size:1.15rem}
+.rayons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media(max-width:900px){.rayons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.rayons{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}}
+.rayon{position:relative;display:block;aspect-ratio:4/3;background:#fff;border:1px solid var(--trait);overflow:hidden;text-decoration:none}
+.rayon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6% 6% 26%;transition:transform .3s}
+.rayon:hover img{transform:scale(1.05)}
+.rayon span{position:absolute;left:0;right:0;bottom:0;background:var(--noir);color:var(--texte);padding:.5rem .7rem;font-size:1.05rem;line-height:1.2;border-top:1px solid var(--or-doux)}
+.rayon span small{color:var(--or);font-size:.95rem;margin-left:.3rem}
+.rayon.tous{background:var(--noir3);display:flex;align-items:center;justify-content:center;text-align:center;border-color:var(--or-doux);color:var(--or);font-size:1.3rem;padding:1rem}
+.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:e}
+@media(max-width:760px){.etapes{grid-template-columns:1fr}}
+.etape{background:var(--noir2);border:1px solid var(--trait);padding:1.3rem 1.2rem}
+.etape h3{font-weight:500;font-size:1.35rem;margin-bottom:.3rem}
+.etape h3::before{counter-increment:e;content:counter(e);display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid var(--or);border-radius:50%;color:var(--or);font-size:1.05rem;margin-right:.6rem;vertical-align:middle}
+.etape p{color:var(--gris);font-size:1.05rem}
+.autres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(max-width:620px){.autres{grid-template-columns:1fr}}
+.autre{display:flex;align-items:center;gap:1rem;background:var(--noir2);border:1px solid var(--trait);padding:1rem 1.2rem;text-decoration:none;color:var(--texte)}
+.autre:hover{border-color:var(--or-doux)}
+.autre svg{flex:none;width:40px;height:40px;stroke:var(--or);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.autre b{display:block;font-weight:600;font-size:1.2rem}.autre small{color:var(--gris);font-size:1rem}
+.autre i{margin-left:auto;color:var(--or);font-style:normal}
+footer{margin-top:3rem;padding:1.4rem 0 2rem;border-top:1px solid var(--or-doux);color:var(--gris);font-size:1rem}
+footer nav{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;margin-top:.5rem}
+.mention{color:var(--gris);font-size:.9rem;margin-top:.8rem}
+</style>
 </head>
 <body>
-<main>
-  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Logo NOVARYS">
-    <defs>
-      <radialGradient id="fd" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#1b1710"/><stop offset="1" stop-color="#07080a"/></radialGradient>
-      <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98a"/><stop offset=".5" stop-color="#c9a84b"/><stop offset="1" stop-color="#8a6d28"/></linearGradient>
-    </defs>
-    <circle cx="100" cy="100" r="98" fill="url(#fd)"/>
-    <text x="100" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="92" font-weight="700" fill="url(#or)">N</text>
-    <text x="100" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="3.4" fill="#d3b360">NOVARYS</text>
-    <text x="100" y="170" text-anchor="middle" font-size="13" fill="#d3b360">✦</text>
-  </svg>
-  <h1>NOVARYS</h1>
-  <p class="slogan">Achat · Revente · Seconde vie</p>
-  <p class="intro">Toutes mes annonces au même endroit. Choisissez votre plateforme préférée et retrouvez mes produits en un clic.</p>
-  <div class="trait"></div>
+<div class="cadre">
+  <header class="haut">
+    <a class="marque" href="/">NOVARYS</a>
+    <nav><a href="/boutique.html">Boutique</a><a href="/boutique.html">🛒 Panier (<span id="nPanier">0</span>)</a></nav>
+  </header>
 
-  <h2>Mes boutiques</h2>
-  <div class="cartes">
-    <a class="carte" href="boutique.html">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="18" width="38" height="22" rx="3"/><path d="M5 29h38"/><rect x="12" y="11" width="7" height="7" rx="1.5"/><rect x="29" y="11" width="7" height="7" rx="1.5"/></svg>
-      <h3>Boutique en ligne</h3>
-      <p>Mes LEGO neufs et scellés, directement ici</p>
-      <span class="go">Voir la boutique →</span>
-    </a>
-    <a class="carte" href="https://www.leboncoin.fr/profile/945102e7-8758-4ca0-b79f-8767f9de06de/offers" target="_blank" rel="noopener">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6h13a3 3 0 0 1 3 3v13L22 42 6 26 26 6z"/><circle cx="32" cy="16" r="2.5"/></svg>
-      <h3>Leboncoin</h3>
-      <p>Petites annonces, près de chez vous</p>
-      <span class="go">Voir ma boutique →</span>
-    </a>
-    <a class="carte" href="https://www.vinted.fr/member/3222625722" target="_blank" rel="noopener">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7l-11 6 4 9 5-2v22h18V20l5 2 4-9-11-6c-1 3-3.5 5-7 5s-6-2-7-5z"/></svg>
-      <h3>Vinted</h3>
-      <p>Mode et vêtements d'occasion</p>
-      <span class="go">Voir mon dressing →</span>
-    </a>
+  <div class="accroche">
+    <div>
+      <p class="surtitre">Sets LEGO® neufs et scellés</p>
+      <h1>Vos LEGO neufs, <em>livrés chez vous</em></h1>
+      <p class="txt"><!--NB-->Des centaines de<!--/NB--> sets en boîte d'origine, de Star Wars à Harry Potter en passant par Technic, Icons et Botanicals. Paiement sécurisé et livraison suivie.</p>
+      <div class="actions">
+        <a class="bouton" href="/boutique.html">Voir la boutique</a>
+        <a class="bouton second" href="#rayons">Choisir un rayon</a>
+      </div>
+    </div>
+    <!--VISUEL--><div class="visuel logo"><svg viewBox="0 0 200 200" role="img" aria-label="Logo NOVARYS"><defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98a"/><stop offset=".5" stop-color="#c9a84b"/><stop offset="1" stop-color="#8a6d28"/></linearGradient></defs><text x="100" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="92" font-weight="700" fill="url(#or)">N</text><text x="100" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="3.4" fill="#d3b360">NOVARYS</text></svg></div><!--/VISUEL-->
   </div>
 
-  <h2>Comment acheter</h2>
-  <div class="etapes">
-    <div class="etape"><div class="num">1</div><h3>Choisissez</h3><p>Cliquez sur la plateforme que vous préférez.</p></div>
-    <div class="etape"><div class="num">2</div><h3>Parcourez</h3><p>Les annonces montrent les photos, l'état et le prix.</p></div>
-    <div class="etape"><div class="num">3</div><h3>Contactez-moi</h3><p>Écrivez-moi directement depuis l'annonce.</p></div>
+  <div class="garanties">
+    <div><b>Neuf et scellé</b><span>Sets LEGO® officiels</span></div>
+    <div><b>Livraison offerte</b><span>dès 60 € d'achat</span></div>
+    <div><b>Suivi en 4 à 8 jours</b><span>France et Europe</span></div>
+    <div><b>Paiement sécurisé</b><span>par carte, avec Stripe</span></div>
   </div>
-  <p class="qr">Le QR code de ma carte de visite mène à cette page.</p>
 
-  <footer>NOVARYS — Achat-revente
-    <a href="mailto:novarys.ecvr@gmail.com">novarys.ecvr@gmail.com</a>
+  <!--SELECTION--><!--/SELECTION-->
+
+  <section id="rayons">
+    <div class="titre"><h2>Les rayons</h2><a href="/boutique.html">Tout voir →</a></div>
+    <div class="rayons"><!--RAYONS--><a class="rayon tous" href="/boutique.html">Voir tous les sets →</a><!--/RAYONS--></div>
+  </section>
+
+  <section>
+    <div class="titre"><h2>Comment ça marche</h2></div>
+    <div class="etapes">
+      <div class="etape"><h3>Choisissez</h3><p>Chaque set a sa fiche avec photos, description et nombre de pièces.</p></div>
+      <div class="etape"><h3>Payez en sécurité</h3><p>Paiement par carte via Stripe. Vos données bancaires ne passent jamais par nous.</p></div>
+      <div class="etape"><h3>Recevez</h3><p>Livraison suivie en 4 à 8 jours ouvrés. 14 jours pour changer d'avis.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="titre"><h2>Mes autres boutiques</h2></div>
+    <div class="autres">
+      <a class="autre" href="https://www.leboncoin.fr/profile/945102e7-8758-4ca0-b79f-8767f9de06de/offers" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6h13a3 3 0 0 1 3 3v13L22 42 6 26 26 6z"/><circle cx="32" cy="16" r="2.5"/></svg>
+        <span><b>Leboncoin</b><small>Petites annonces, près de chez vous</small></span><i>→</i></a>
+      <a class="autre" href="https://www.vinted.fr/member/3222625722" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7l-11 6 4 9 5-2v22h18V20l5 2 4-9-11-6c-1 3-3.5 5-7 5s-6-2-7-5z"/></svg>
+        <span><b>Vinted</b><small>Mode et vêtements d'occasion</small></span><i>→</i></a>
+    </div>
+  </section>
+
+  <footer>
+    NOVARYS — boutique indépendante · <a href="mailto:novarys.ecvr@gmail.com">novarys.ecvr@gmail.com</a>
+    <nav><a href="/boutique.html">Boutique</a><a href="/livraison-retours.html">Livraison et retours</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a></nav>
+    <p class="mention">LEGO® est une marque déposée du groupe LEGO, qui ne parraine ni n'approuve ce site.</p>
   </footer>
-</main>
+</div>
+<script>
+(function(){try{var n=0;(JSON.parse(localStorage.getItem("novaris_panier"))||[]).forEach(function(a){n+=a.qte||0;});document.getElementById("nPanier").textContent=n;}catch(e){}
+var v=document.querySelector(".visuel[data-defile]");if(!v)return;var L=JSON.parse(v.getAttribute("data-defile")),i=0,im=v.querySelector("img"),et=v.querySelector(".etiquette");
+if(L.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+L.forEach(function(x){new Image().src=x.i;});
+setInterval(function(){i=(i+1)%L.length;im.style.opacity=0;setTimeout(function(){im.src=L[i].i;im.alt=L[i].n;et.href=L[i].u;et.innerHTML=L[i].h;im.style.opacity=1;},350);},4500);})();
+</script>
 </body>
 </html>

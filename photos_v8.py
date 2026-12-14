@@ -219,6 +219,74 @@ def flux_google():
     open("google-shopping.xml", "w", encoding="utf-8").write(x)
     print("flux google : %d articles (%d sans photo, ignores)" % (len(items), sautes))
 
+def accueil():
+    """Remplit la page d'accueil : nombre de sets, coups de coeur, rayons, visuel. Sans donnees, la page reste telle quelle."""
+    import glob
+    e = lambda x: html.escape(str(x))
+    man = {}
+    try:
+        man = json.load(open(MANIFEST, encoding="utf-8"))
+    except Exception:
+        pass
+    def hd(ref):
+        m = man.get(ref) or {}
+        im = m.get("images") or []
+        if m.get("etat") == "ok" and im and all(os.path.exists(x["src"].lstrip("/")) for x in im):
+            return im[0]
+        return None
+    prods = {}
+    for chemin in glob.glob("lego/*/index.html"):
+        try:
+            s = open(chemin, encoding="utf-8").read()
+            m, d = _jsonld(s)
+            f = re.search(r'<a href="/boutique\.html#([^"]+)">([^<]+)</a></div>', s)
+            ref = d["sku"]; h = hd(ref)
+            prods[ref] = {"ref": ref, "nom": d["name"], "prix": float(d["offers"]["price"]),
+                "dispo": d["offers"].get("availability", "").endswith("InStock"),
+                "th": f.group(1) if f else "", "tt": html.unescape(f.group(2)) if f else "",
+                "mini": h["mini"] if h else "/photos/lego%s.jpg" % ref, "grand": h["src"] if h else "/photos/lego%s.jpg" % ref, "hd": bool(h)}
+        except Exception as ex:
+            print("accueil", chemin, ": ignore", ex)
+    if not prods:
+        print("accueil : aucune fiche, page inchangee"); return
+    s = open("index.html", encoding="utf-8").read()
+    prix = lambda x: ("%.2f" % x).replace(".", ",") + " €"
+    nom_court = lambda n: re.sub(r"^LEGO .*?\d{4,6}\s*:\s*", "", n)
+    def remp(s, cle, val):
+        return re.sub(r"<!--%s-->.*?<!--/%s-->" % (cle, cle), lambda m: "<!--%s-->%s<!--/%s-->" % (cle, val, cle), s, count=1, flags=re.S)
+    dispo = [p for p in prods.values() if p["dispo"]]
+    s = remp(s, "NB", "%d" % len(dispo))
+    b = open(os.path.join("boutique_partie1_code_et_photos", "boutique.html"), encoding="utf-8").read()
+    cc = re.search(r"COUPS_DE_COEUR\s*=\s*\[([^\]]*)\]", b)
+    refs = re.findall(r'"(\d+)"', cc.group(1)) if cc else []
+    sel = [prods[r] for r in refs if r in prods and prods[r]["dispo"]]
+    for p in sorted(dispo, key=lambda p: (not p["hd"], -p["prix"])):
+        if len(sel) >= 8: break
+        if p not in sel: sel.append(p)
+    sel = sel[:8]
+    cartes = "".join('<a class="produit" href="/lego/%s/"><div class="p"><img loading="lazy" src="%s" alt="%s"></div><span>%s</span><b>%s</b></a>'
+                     % (p["ref"], e(p["mini"]), e(p["nom"]), e(nom_court(p["nom"])), prix(p["prix"])) for p in sel)
+    s = remp(s, "SELECTION", '<section><div class="titre"><h2>Nos coups de cœur</h2><a href="/boutique.html#coups-de-coeur">Voir la boutique →</a></div><div class="grille">%s</div></section>' % cartes)
+    th = {}
+    for p in dispo:
+        if p["th"]: th.setdefault(p["th"], []).append(p)
+    top = sorted(th.items(), key=lambda kv: -len(kv[1]))[:7]
+    tuiles = ""
+    for tid, l in top:
+        taille = lambda p: os.path.getsize(p["mini"].lstrip("/")) if os.path.exists(p["mini"].lstrip("/")) else 0
+        ph = sorted(l, key=lambda p: (not p["hd"], taille(p) < 10000, -p["prix"]))[0]
+        tuiles += '<a class="rayon" href="/boutique.html#%s"><img loading="lazy" src="%s" alt=""><span>%s<small>%d sets</small></span></a>' % (e(tid), e(ph["mini"]), e(l[0]["tt"]), len(l))
+    tuiles += '<a class="rayon tous" href="/boutique.html">Tous les rayons (%d) →</a>' % len(th)
+    s = remp(s, "RAYONS", tuiles)
+    vis = ([p for p in sel if p["hd"]] + sorted([p for p in dispo if p["hd"] and p not in sel], key=lambda p: -p["prix"]))[:6] or sel[:1]
+    if vis:
+        L = [{"i": p["grand"], "n": p["nom"], "u": "/lego/%s/" % p["ref"], "h": "%s · <b>%s</b>" % (e(nom_court(p["nom"])), prix(p["prix"]))} for p in vis]
+        v0 = L[0]
+        s = remp(s, "VISUEL", '<div class="visuel" data-defile="%s"><img src="%s" alt="%s" fetchpriority="high"><a class="etiquette" href="%s">%s</a></div>'
+                 % (e(json.dumps(L, ensure_ascii=False)), e(v0["i"]), e(v0["n"]), v0["u"], v0["h"]))
+    open("index.html", "w", encoding="utf-8").write(s)
+    print("accueil : %d sets, %d coups de coeur, %d rayons, %d visuels" % (len(dispo), len(sel), len(top), len(vis)))
+
 if __name__ == "__main__":
     try:
         subprocess.run([sys.executable, "photos_v7.py"], check=False)
@@ -226,7 +294,7 @@ if __name__ == "__main__":
         print("v7 erreur ignoree", ex)
     ajouter_galeries()
     descriptions_detaillees()
-    for etape in (donnees_google, flux_google):
+    for etape in (donnees_google, flux_google, accueil):
         try:
             etape()
         except Exception as ex:
