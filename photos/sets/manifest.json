@@ -5489,13 +5489,6 @@
   "images": [
    {
     "h": 1600,
-    "mini": "/photos/sets/42221/1-mini.webp",
-    "source": "https://www.lego.com/cdn/cs/set/assets/blt5c67fdd9e4bd98de/42221_Prod_en-gb.png",
-    "src": "/photos/sets/42221/1.webp",
-    "w": 459
-   },
-   {
-    "h": 1600,
     "mini": "/photos/sets/42221/2-mini.webp",
     "source": "https://www.lego.com/cdn/cs/set/assets/blt7266709360d94d2e/42221_boxprod_v39_en-gb.png",
     "src": "/photos/sets/42221/2.webp",
@@ -5521,6 +5514,13 @@
     "source": "https://www.lego.com/cdn/cs/set/assets/bltc2e70af108a2dc41/42221_WEB_SEC07_NOBG_en-gb.png",
     "src": "/photos/sets/42221/5.webp",
     "w": 1600
+   },
+   {
+    "h": 1600,
+    "mini": "/photos/sets/42221/1-mini.webp",
+    "source": "https://www.lego.com/cdn/cs/set/assets/blt5c67fdd9e4bd98de/42221_Prod_en-gb.png",
+    "src": "/photos/sets/42221/1.webp",
+    "w": 459
    }
   ]
  },
