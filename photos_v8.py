@@ -288,15 +288,18 @@ def accueil():
     print("accueil : %d sets, %d coups de coeur, %d rayons, %d visuels" % (len(dispo), len(sel), len(top), len(vis)))
 
 TAG_MERCHANT = "GTM-MDKVTGFJ"
+TAG_PINTEREST = "2613992210124"
 def suivi_merchant():
     """Ajoute la balise Google Merchant Center (suivi des achats) au chargement deja soumis a l'accord cookies,
     adapte le texte du bandeau, et complete les mentions legales (suivi Shopping + Google Avis clients)."""
     ancien = 'var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+TAG;(document.head||document.documentElement).appendChild(s);}'
-    neuf = ancien[:-1] + 'var s2=document.createElement("script");s2.async=true;s2.src="https://www.googletagmanager.com/gtm.js?id=%s";(document.head||document.documentElement).appendChild(s2);}' % TAG_MERCHANT
+    neuf = ancien[:-1] + ('var s2=document.createElement("script");s2.async=true;s2.src="https://www.googletagmanager.com/gtm.js?id=%s";(document.head||document.documentElement).appendChild(s2);'
+            '!function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;(document.head||document.documentElement).appendChild(t)}}("https://s.pinimg.com/ct/core.js");'
+            'pintrk("load","%s");pintrk("page");}') % (TAG_MERCHANT, TAG_PINTEREST)
     b_ancien = "utilise un cookie de mesure de Google Ads pour savoir quelles publicités mènent à une commande"
-    b_neuf = "utilise des cookies de mesure Google (Google Ads et Google Shopping) pour savoir quelles annonces et quels résultats Google mènent à une commande"
+    b_neuf = "utilise des cookies de mesure de Google (Ads et Shopping) et de Pinterest pour savoir quelles annonces et quels résultats mènent à une commande"
     m_fin = '<a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>.</p>'
-    m_ajout = ('<p id="merchant-novarys">La même autorisation couvre la balise de mesure de Google Merchant Center, qui indique à Google quels produits vus sur Google Shopping ont été achetés (montant et références de la commande). '
+    m_ajout = ('<p id="merchant-novarys">La même autorisation couvre la balise de mesure de Google Merchant Center et la balise Pinterest (Pinterest Europe Ltd.), qui indiquent à Google et à Pinterest quels produits vus sur leurs services ont été consultés ou achetés (pages vues, montant et références de la commande). '
                'Après une commande, la page de confirmation vous propose de recevoir l\'enquête Google Avis clients : uniquement si vous cliquez sur « Oui, je veux bien », '
                'votre adresse e-mail, votre numéro de commande, votre pays et la date de livraison estimée sont transmis à Google pour vous envoyer cette enquête.</p>')
     n = m = 0

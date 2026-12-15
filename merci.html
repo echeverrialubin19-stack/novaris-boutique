@@ -79,6 +79,9 @@ footer{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--or-doux);
       window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}
       gtag("event","purchase",{transaction_id:c.commande,value:c.total,currency:"EUR",shipping:c.livraison,
         items:c.articles.map(function(a){return {id:a.ref,item_id:a.ref,item_name:a.nom,quantity:a.qte,price:a.prix};})});
+      if(window.pintrk){var nq=0;c.articles.forEach(function(a){nq+=a.qte;});
+        window.pintrk("track","checkout",{value:c.total,order_quantity:nq,currency:"EUR",order_id:c.commande,
+          line_items:c.articles.map(function(a){return {product_id:a.ref,product_name:a.nom,product_price:a.prix,product_quantity:a.qte};})});}
     }
     if(!c.email)return;
     var bloc=document.getElementById("avisGoogle"),oui=document.getElementById("avisOui");
