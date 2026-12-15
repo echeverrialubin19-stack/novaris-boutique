@@ -62,6 +62,12 @@ def choisir(ref, html):
             if k not in sec or ("NOBG" in nom(u) and "NOBG" not in nom(sec[k])):
                 sec[k] = u
     liste = prod[:1] + boite[:1] + [sec[k] for k in sorted(sec)]
+    if not liste:
+        # anciens sets : photos nommees <ref>.png puis <ref>_alt1, _alt2...
+        princ = [u for u in urls if re.fullmatch(r"%s\.(png|jpe?g)" % ref, nom(u))]
+        alts = sorted([u for u in urls if re.fullmatch(r"%s_alt(\d+)\.(png|jpe?g)" % ref, nom(u))],
+                      key=lambda u: int(re.search(r"_alt(\d+)", nom(u)).group(1)))
+        liste = princ[:1] + alts
     vus, res = set(), []
     for u in liste:
         cle = re.sub(r"(_en-gb|_NOBG)", "", nom(u))
