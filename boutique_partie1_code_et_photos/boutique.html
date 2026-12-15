@@ -69,6 +69,13 @@ footer nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 .bandeau{background:var(--noir2);border-top:1px solid var(--or-doux);border-bottom:1px solid var(--or-doux);color:var(--texte);text-align:center;padding:.7rem 1rem;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;justify-content:center}
 .bandeau b{color:var(--or);font-weight:600}
 #panierLiv{margin:.6rem 0 .2rem;font-size:1rem;color:var(--or);text-align:center}
+#panierJauge{height:6px;background:#2a2418;border-radius:3px;overflow:hidden;margin:.2rem 0 .5rem}#panierJauge i{display:block;height:100%;background:var(--or);transition:width .3s}
+#panierSugg{margin:.2rem 0 .6rem}#panierSugg>p{font-size:.9rem;color:var(--gris);margin-bottom:.35rem;text-align:center}
+#panierSugg .sg{display:flex;align-items:center;gap:.6rem;border:1px solid #2a2418;padding:.35rem .45rem;margin-bottom:.35rem}
+#panierSugg .sg img{width:44px;height:44px;object-fit:contain;background:#fff;flex:none}
+#panierSugg .sg span{flex:1;font-size:.9rem;line-height:1.2}#panierSugg .sg span b{display:block;color:var(--or);font-weight:500}
+#panierSugg .sg button{background:transparent;border:1px solid var(--or-doux);color:var(--or);font-family:inherit;font-size:.9rem;padding:.3rem .55rem;cursor:pointer;white-space:nowrap}
+#panierSugg .sg button:hover{background:var(--or);color:var(--noir)}
 .tri{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:12px 0 0;color:var(--gris);font-size:1rem}
 .tri select{background:var(--noir2);color:var(--texte);border:1px solid var(--or-doux);border-radius:999px;padding:8px 34px 8px 16px;font-size:16px;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--or) 50%),linear-gradient(135deg,var(--or) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .tri select:focus{border-color:var(--or);outline:none;box-shadow:0 0 0 2px rgba(217,178,102,.25)}
@@ -174,7 +181,7 @@ const PHOTOS = new Proxy({}, { get: (_, k) => "photos/" + String(k) + ".jpg" });
   <div id="panierListe"></div><p id="panierVide">Votre panier est vide.</p>
   <div id="panierPied">
     <div id="panierTotal"><span>Total</span><span id="panierMontant">0,00 €</span></div>
-    <p id="panierLiv"></p>
+    <p id="panierLiv"></p><div id="panierJauge"><i></i></div><div id="panierSugg"></div>
     <button class="bouton" id="panierPayer" type="button">Payer par carte</button>
     <a class="bouton contact" id="panierCommande" href="#">Ou commander par e-mail</a>
     <button class="vider" id="panierVider" type="button">Vider le panier</button>
@@ -555,6 +562,25 @@ THEMES.forEach(t => {
     document.getElementById("panierMontant").textContent = eur(total);
     const liv = document.getElementById("panierLiv");
     liv.textContent = total >= 60 ? "✓ Livraison offerte" : "Plus que " + eur(60 - total) + " pour la livraison offerte (sinon 3,90 €)";
+    document.querySelector("#panierJauge i").style.width = Math.min(100, total / 60 * 100) + "%";
+    document.getElementById("panierJauge").style.display = total >= 60 ? "none" : "block";
+    const sg = document.getElementById("panierSugg"); sg.textContent = "";
+    if (l.length && total < 60) {
+      const manque = 60 - total, dans = new Set(l.map(a => a.nom));
+      const choix = PRODUITS.filter(p => !p.vendu && p.prix != null && !dans.has(p.nom) && p.prix >= manque && p.prix <= manque + 15)
+        .sort((a, b) => a.prix - b.prix).slice(0, 3);
+      if (choix.length) {
+        sg.appendChild(el("p", "", "Pour en profiter, par exemple :"));
+        choix.forEach(p => {
+          const r = el("div", "sg");
+          if (IMG[p.nom]) { const im = el("img"); im.src = IMG[p.nom]; im.alt = ""; r.appendChild(im); }
+          const t = el("span", "", p.nom.replace(/^LEGO[^:]*?\d{4,6}\s*:\s*/, "")); t.appendChild(el("b", "", eur(p.prix)));
+          const b = el("button", "", "+ Ajouter"); b.type = "button";
+          b.onclick = () => { const x = lire(); x.push({ nom: p.nom, prix: p.prix, qte: 1 }); ecrire(x); dessiner(); };
+          r.append(t, b); sg.appendChild(r);
+        });
+      }
+    }
     document.getElementById("panierVide").style.display = l.length ? "none" : "block";
     document.getElementById("panierPied").style.display = l.length ? "block" : "none";
     const lignes = l.map(a => "- " + a.qte + " x " + a.nom + " (" + eur(a.prix) + ")").join("\n");

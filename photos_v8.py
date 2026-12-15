@@ -321,6 +321,102 @@ def suivi_merchant():
                 print("suivi merchant", chemin, ": erreur ignoree", ex)
     print("suivi merchant : balise ajoutee sur %d pages, mentions %d" % (n, m))
 
+BUDGETS = [("moins-de-20", "Moins de 20 €", 0, 20), ("20-50", "De 20 à 50 €", 20, 50),
+           ("50-100", "De 50 à 100 €", 50, 100), ("plus-de-100", "Plus de 100 €", 100, 10**6)]
+
+def idees_cadeaux():
+    """Cree /idees-cadeaux/ (sets classes par budget) et l'ajoute au sitemap et a l'accueil."""
+    import glob
+    e = lambda x: html.escape(str(x))
+    man = {}
+    try:
+        man = json.load(open(MANIFEST, encoding="utf-8"))
+    except Exception:
+        pass
+    prods = []
+    for chemin in glob.glob("lego/*/index.html"):
+        try:
+            t = open(chemin, encoding="utf-8").read()
+            m, d = _jsonld(t)
+            if not d.get("offers", {}).get("availability", "").endswith("InStock"):
+                continue
+            f = re.search(r'<a href="/boutique\.html#([^"]+)">([^<]+)</a></div>', t)
+            ref = d["sku"]; im = (man.get(ref) or {}).get("images") or []
+            hd = (man.get(ref) or {}).get("etat") == "ok" and im and os.path.exists(im[0]["mini"].lstrip("/"))
+            prods.append({"ref": ref, "nom": d["name"], "prix": float(d["offers"]["price"]), "th": f.group(2) if f else "",
+                          "img": im[0]["mini"] if hd else "/photos/lego%s.jpg" % ref, "hd": bool(hd)})
+        except Exception as ex:
+            print("cadeaux", chemin, ": ignore", ex)
+    if not prods:
+        print("cadeaux : aucune fiche"); return
+    prix = lambda x: ("%.2f" % x).replace(".", ",") + " €"
+    court = lambda n: re.sub(r"^LEGO .*?\d{4,6}\s*:\s*", "", n)
+    sections, tuiles = "", ""
+    for cle, titre, a, b in BUDGETS:
+        l = [q for q in prods if a <= q["prix"] < b]
+        if not l: continue
+        par = {}
+        for q in sorted(l, key=lambda q: (not q["hd"], -q["prix"])):
+            par.setdefault(q["th"], []).append(q)
+        choix = []
+        while len(choix) < 12 and any(par.values()):
+            for th in sorted(par, key=lambda t: -len(par[t])):
+                if par[th] and len(choix) < 12:
+                    choix.append(par[th].pop(0))
+        cartes = "".join('<a class="produit" href="/lego/%s/"><div class="p"><img loading="lazy" src="%s" alt="%s"></div><span>%s</span><b>%s</b></a>'
+                         % (q["ref"], e(q["img"]), e(q["nom"]), e(court(q["nom"])), prix(q["prix"])) for q in choix)
+        sections += ('<section id="%s"><div class="titre"><h2>%s</h2><span class="nb">%d sets dans ce budget</span></div><div class="grille">%s</div></section>'
+                     % (cle, e(titre), len(l), cartes))
+        tuiles += '<a class="budget" href="/idees-cadeaux/#%s"><b>%s</b><span>%d sets</span></a>' % (cle, e(titre), len(l))
+    acc = open("index.html", encoding="utf-8").read()
+    style = re.search(r"<style>.*?</style>", acc, re.S).group(0)
+    style = style.replace("</style>", ".chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}.chips a{border:1px solid var(--or-doux);padding:.45rem .9rem;text-decoration:none}.nb{color:var(--gris);font-size:1rem}.intro{color:#cfc5b0;font-size:1.2rem;max-width:44rem}</style>")
+    tete = re.search(r'<header class="haut">.*?</header>', acc, re.S).group(0)
+    pied = re.search(r"<footer>.*?</footer>", acc, re.S).group(0)
+    script = re.search(r"<script>\s*\(function\(\)\{try\{var n=0.*?</script>", acc, re.S)
+    chips = "".join('<a href="#%s">%s</a>' % (c, e(t)) for c, t, a, b in BUDGETS if any(a <= q["prix"] < b for q in prods))
+    page = ('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>Idées cadeaux LEGO® par budget : sets neufs et scellés — NOVARYS</title>\n'
+            '<meta name="description" content="Idées cadeaux LEGO® neufs et scellés classées par budget : moins de 20 €, 20 à 50 €, 50 à 100 € et plus de 100 €. Livraison suivie, offerte dès 60 €.">\n'
+            '<link rel="canonical" href="https://novarys-boutique.fr/idees-cadeaux/">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
+            '<meta property="og:title" content="Idées cadeaux LEGO® par budget — NOVARYS">\n<meta property="og:url" content="https://novarys-boutique.fr/idees-cadeaux/">\n'
+            '<meta property="og:image" content="https://novarys-boutique.fr/og-image.jpg">\n<meta name="theme-color" content="#0a0a0a">\n'
+            + style + '\n</head>\n<body>\n<div class="cadre">\n' + tete +
+            '\n<section style="padding-top:2rem"><p class="surtitre">Sets LEGO® neufs et scellés</p><h1>Idées cadeaux <em>LEGO</em> par budget</h1>'
+            '<p class="intro">Une sélection de sets à offrir, des petits prix aux grands sets d\'exposition. Tous neufs, en boîte d\'origine, avec livraison suivie (offerte dès 60 €).</p>'
+            '<div class="chips">' + chips + '<a href="/boutique.html">Tous les sets →</a></div></section>\n'
+            + sections + '\n' + pied + '\n</div>\n' + (script.group(0) if script else "") + '\n</body>\n</html>\n')
+    os.makedirs("idees-cadeaux", exist_ok=True)
+    open("idees-cadeaux/index.html", "w", encoding="utf-8").write(page)
+    # accueil : lien + tuiles budget
+    if "/idees-cadeaux/" not in acc:
+        acc = acc.replace('<nav><a href="/boutique.html">Boutique</a>', '<nav><a href="/idees-cadeaux/">Idées cadeaux</a><a href="/boutique.html">Boutique</a>', 1)
+        acc = acc.replace("</style>", ".budgets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}@media(max-width:620px){.budgets{grid-template-columns:1fr 1fr;gap:.7rem}}.budget{display:block;text-decoration:none;border:1px solid var(--or-doux);background:var(--noir3);padding:1.1rem 1rem;text-align:center}.budget b{display:block;color:var(--or);font-weight:500;font-size:1.25rem}.budget span{color:var(--gris);font-size:1rem}.budget:hover{background:var(--noir2)}</style>", 1)
+        acc = acc.replace('<section id="rayons">', '<section><div class="titre"><h2>Idées cadeaux par budget</h2><a href="/idees-cadeaux/">Voir la sélection →</a></div><div class="budgets">%s</div></section>\n\n  <section id="rayons">' % tuiles, 1)
+        open("index.html", "w", encoding="utf-8").write(acc)
+    try:
+        sm = open("sitemap.xml", encoding="utf-8").read()
+        if "/idees-cadeaux/" not in sm:
+            sm = sm.replace("</urlset>", "<url><loc>https://novarys-boutique.fr/idees-cadeaux/</loc><changefreq>weekly</changefreq></url>\n</urlset>")
+            open("sitemap.xml", "w", encoding="utf-8").write(sm)
+    except Exception as ex:
+        print("sitemap cadeaux : ignore", ex)
+    print("cadeaux : %d sets classes en %d budgets" % (len(prods), sections.count("<section")))
+
+def message_panier_fiches():
+    """Sur les fiches : apres 'Ajouter au panier', indique ce qu'il manque pour la livraison offerte."""
+    import glob
+    a = 'document.getElementById("voirPanier").style.display="block";'
+    b = (a + 'var t=0;lire().forEach(function(z){t+=z.prix*z.qte;});var vp=document.getElementById("voirPanier");'
+         'var mq=document.getElementById("manqueLiv");if(!mq){mq=document.createElement("p");mq.id="manqueLiv";mq.style.cssText="margin:.4rem 0 0;color:#a98a4c;font-size:1rem";vp.parentNode.insertBefore(mq,vp.nextSibling);}'
+         'mq.textContent=t>=60?"\\u2713 Livraison offerte sur ton panier":"Plus que "+(60-t).toFixed(2).replace(".",",")+" \\u20ac pour la livraison offerte";')
+    n = 0
+    for chemin in glob.glob("lego/*/index.html"):
+        t = open(chemin, encoding="utf-8").read()
+        if a in t and "manqueLiv" not in t:
+            open(chemin, "w", encoding="utf-8").write(t.replace(a, b, 1)); n += 1
+    print("message panier : %d fiches" % n)
+
 if __name__ == "__main__":
     try:
         subprocess.run([sys.executable, "photos_v7.py"], check=False)
@@ -328,7 +424,7 @@ if __name__ == "__main__":
         print("v7 erreur ignoree", ex)
     ajouter_galeries()
     descriptions_detaillees()
-    for etape in (donnees_google, flux_google, accueil, suivi_merchant):
+    for etape in (donnees_google, flux_google, accueil, idees_cadeaux, message_panier_fiches, suivi_merchant):
         try:
             etape()
         except Exception as ex:
