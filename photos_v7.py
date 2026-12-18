@@ -20,7 +20,7 @@ CSS_APRES = """.themes{display:flex;flex-wrap:nowrap;gap:.6rem;margin:0 0 2rem;p
 
 JS1_AVANT = "THEMES.forEach(t => {\n  const liste = PRODUITS.filter(p => p.theme === t.id);"
 JS1_APRES = '''/* ---- Coups de coeur (en tete de page) : references a modifier ici ---- */
-const COUPS_DE_COEUR = ["43022", "11504", "10313", "10348", "43014", "11510", "10329", "42207"];
+const COUPS_DE_COEUR = ["43014", "43022", "75646", "76419", "11375", "42224", "76344", "21066", "11384", "60502", "42688", "75645", "76474", "43023", "10359", "42207"];
 (function(){
   const liste = COUPS_DE_COEUR.map(r => PRODUITS.find(p => p.nom.indexOf(r) !== -1 && !p.vendu)).filter(Boolean);
   if (!liste.length) return;
